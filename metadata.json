@@ -1,0 +1,8 @@
+{
+  "name": "LR Annette Vision",
+  "description": "Site vitrine d'Annette Ndanga, distributrice indépendante LR Health & Beauty : accompagnement personnalisé bien-être, Aloe Vera, soins Zeitgard, Body Mission et parfums.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

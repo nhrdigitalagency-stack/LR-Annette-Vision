@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import { MessageCircle } from 'lucide-react';
+import { RITUAL_TABS, buildWhatsAppUrl } from '../data/annetteData';
+import { SafeImage } from './SafeImage';
+
+export function RitualsSection() {
+  const [activeId, setActiveId] = useState(RITUAL_TABS[0].id);
+  const current = RITUAL_TABS.find((t) => t.id === activeId) || RITUAL_TABS[0];
+
+  return (
+    <section id="routines" className="border-b border-[#14221B]/10 bg-white py-16 sm:py-24">
+      <div data-gsap="reveal" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A6B47]">
+            Focus gammes phares
+          </p>
+          <h2
+            className="mt-2 text-[clamp(1.7rem,3.2vw,2.5rem)] font-semibold leading-tight tracking-tight text-[#14221B]"
+            style={{ textWrap: 'balance' }}
+          >
+            Comprendre chaque rituel en détail
+          </h2>
+        </div>
+
+        {/* Interactive Tab Bar */}
+        <div
+          className="mt-8 flex flex-wrap gap-2 border-b border-[#14221B]/10 pb-5"
+          role="tablist"
+          aria-label="Gammes phares LR"
+        >
+          {RITUAL_TABS.map((tab) => {
+            const active = tab.id === activeId;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveId(tab.id)}
+                className={`min-h-[42px] rounded-full px-5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  active
+                    ? 'bg-[#1A6B47] text-white shadow-sm'
+                    : 'border border-[#14221B]/12 bg-[#F8F7F4] text-[#526058] hover:text-[#14221B] hover:bg-[#EFECE6]'
+                }`}
+              >
+                {tab.tabLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Tab Content Panel */}
+        <div
+          role="tabpanel"
+          className="mt-10 grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12"
+        >
+          <div className="lg:col-span-5">
+            <div className="h-full overflow-hidden rounded-[28px] border border-[#14221B]/10 bg-[#F8F7F4]">
+              <SafeImage
+                src={current.image}
+                alt={current.title}
+                fallbackTitle={current.tabLabel}
+                className={`h-full min-h-[280px] w-full ${
+                  current.id === 'mind-master-ritual' ? 'object-contain p-6 max-h-[420px]' : 'object-cover'
+                }`}
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-[28px] border border-[#14221B]/10 bg-[#F8F7F4]/65 p-6 sm:p-8 lg:col-span-7">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B69249]">
+                {current.kicker}
+              </p>
+              <h3 className="mt-2 text-2xl font-semibold leading-tight text-[#14221B] sm:text-[26px]">
+                {current.title}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-[#526058]">{current.summary}</p>
+
+              <dl className="mt-6 divide-y divide-[#14221B]/10 border-y border-[#14221B]/10">
+                {current.details.map((item) => (
+                  <div key={item.label} className="grid gap-1 py-3.5 sm:grid-cols-12 sm:gap-4">
+                    <dt className="text-sm font-semibold text-[#14221B] sm:col-span-5">{item.label}</dt>
+                    <dd className="text-sm text-[#526058] sm:col-span-7">{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <p className="mt-4 text-xs leading-relaxed text-[#526058]">{current.note}</p>
+            </div>
+
+            <div className="mt-8">
+              <a
+                href={buildWhatsAppUrl(current.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1A6B47] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#125035] whitespace-nowrap"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {current.ctaText}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
