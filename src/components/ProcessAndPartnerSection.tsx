@@ -90,7 +90,7 @@ export function ProcessAndPartnerSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Part 1: 5-Step Process + Editorial Consultation Photo */}
         <div data-gsap="reveal" className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A6B47]">
               Comment ça marche
             </p>
@@ -106,7 +106,7 @@ export function ProcessAndPartnerSection() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-[26px] border border-[#14221B]/10 bg-white p-2 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] lg:col-span-6">
+          <div className="min-w-0 overflow-hidden rounded-[26px] border border-[#14221B]/10 bg-white p-2 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] lg:col-span-6">
             <SafeImage
               src={STUDIO_VISUALS.partnerConsultation.image}
               alt={STUDIO_VISUALS.partnerConsultation.alt}
@@ -116,12 +116,12 @@ export function ProcessAndPartnerSection() {
           </div>
         </div>
 
-        <ol data-gsap="stagger-group" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ol data-gsap="stagger-group" className="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
           {PROCESS_STEPS.map((item) => (
             <li
               key={item.step}
               data-gsap="stagger-item"
-              className="flex flex-col rounded-2xl border border-[#14221B]/10 bg-white p-5"
+              className="flex min-w-0 flex-col rounded-2xl border border-[#14221B]/10 bg-white p-5"
             >
               <span className="text-xs font-semibold tabular-nums text-[#B69249]">{item.step}</span>
               <h3 className="mt-2 text-base font-semibold leading-snug text-[#14221B]">
@@ -134,7 +134,7 @@ export function ProcessAndPartnerSection() {
 
         {/* Part 2: Client Privilégié vs Partenaire + Form */}
         <div data-gsap="reveal" className="mt-16 grid gap-10 border-t border-[#14221B]/12 pt-14 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A6B47]">
               Deux façons d’en profiter
             </p>
@@ -151,7 +151,7 @@ export function ProcessAndPartnerSection() {
 
             {/* Segmented Control */}
             <div
-              className="mt-6 inline-flex rounded-full border border-[#14221B]/12 bg-white p-1"
+              className="mt-6 flex w-full flex-wrap gap-1 rounded-2xl border border-[#14221B]/12 bg-white p-1 sm:inline-flex sm:w-auto sm:rounded-full"
               role="tablist"
               aria-label="Choisir entre Client Privilégié et Partenaire LR"
             >
@@ -160,7 +160,7 @@ export function ProcessAndPartnerSection() {
                 role="tab"
                 aria-selected={activeStatus === 'client'}
                 onClick={() => setActiveStatus('client')}
-                className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[40px] flex-1 rounded-xl px-3.5 py-2 text-center text-xs font-semibold transition-colors sm:flex-initial sm:rounded-full sm:px-4 ${
                   activeStatus === 'client'
                     ? 'bg-[#14221B] text-white'
                     : 'text-[#526058] hover:text-[#14221B]'
@@ -173,7 +173,7 @@ export function ProcessAndPartnerSection() {
                 role="tab"
                 aria-selected={activeStatus === 'partenaire'}
                 onClick={() => setActiveStatus('partenaire')}
-                className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[40px] flex-1 rounded-xl px-3.5 py-2 text-center text-xs font-semibold transition-colors sm:flex-initial sm:rounded-full sm:px-4 ${
                   activeStatus === 'partenaire'
                     ? 'bg-[#14221B] text-white'
                     : 'text-[#526058] hover:text-[#14221B]'
@@ -183,7 +183,7 @@ export function ProcessAndPartnerSection() {
               </button>
             </div>
 
-            <div className="mt-6 rounded-[28px] border border-[#14221B]/12 bg-white p-6 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8">
+            <div className="mt-6 rounded-[28px] border border-[#14221B]/12 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8">
               <h3 className="text-xl font-semibold text-[#14221B]">
                 {selectedPlan.title}
               </h3>
@@ -203,17 +203,17 @@ export function ProcessAndPartnerSection() {
                   href={buildWhatsAppUrl(selectedPlan.whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1A6B47] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#125035] whitespace-nowrap"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#1A6B47] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#125035] sm:w-auto sm:px-6 sm:whitespace-nowrap"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  {selectedPlan.ctaLabel}
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{selectedPlan.ctaLabel}</span>
                 </a>
               </div>
             </div>
           </div>
 
           {/* Partner / Info Request Form */}
-          <div className="rounded-[28px] border border-[#14221B]/12 bg-white p-6 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-6">
+          <div className="min-w-0 rounded-[28px] border border-[#14221B]/12 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A6B47]">
               Espace information &amp; recrutement
             </p>

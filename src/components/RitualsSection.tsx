@@ -37,7 +37,7 @@ export function RitualsSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveId(tab.id)}
-                className={`min-h-[42px] rounded-full px-5 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:px-5 sm:text-sm sm:whitespace-nowrap ${
                   active
                     ? 'bg-[#1A6B47] text-white shadow-sm'
                     : 'border border-[#14221B]/12 bg-[#F8F7F4] text-[#526058] hover:text-[#14221B] hover:bg-[#EFECE6]'
@@ -54,34 +54,34 @@ export function RitualsSection() {
           role="tabpanel"
           className="mt-10 grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12"
         >
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="h-full overflow-hidden rounded-[28px] border border-[#14221B]/10 bg-[#F8F7F4]">
               <SafeImage
                 src={current.image}
                 alt={current.title}
                 fallbackTitle={current.tabLabel}
-                className={`h-full min-h-[280px] w-full ${
+                className={`aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[340px] ${
                   current.id === 'mind-master-ritual' ? 'object-contain p-6 max-h-[420px]' : 'object-cover'
                 }`}
               />
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[28px] border border-[#14221B]/10 bg-[#F8F7F4]/65 p-6 sm:p-8 lg:col-span-7">
-            <div>
+          <div className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#14221B]/10 bg-[#F8F7F4]/65 p-5 sm:p-8 lg:col-span-7">
+            <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B69249]">
                 {current.kicker}
               </p>
-              <h3 className="mt-2 text-2xl font-semibold leading-tight text-[#14221B] sm:text-[26px]">
+              <h3 className="mt-2 text-xl font-semibold leading-tight text-[#14221B] sm:text-[26px]">
                 {current.title}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#526058]">{current.summary}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#526058] sm:text-base">{current.summary}</p>
 
               <dl className="mt-6 divide-y divide-[#14221B]/10 border-y border-[#14221B]/10">
                 {current.details.map((item) => (
-                  <div key={item.label} className="grid gap-1 py-3.5 sm:grid-cols-12 sm:gap-4">
-                    <dt className="text-sm font-semibold text-[#14221B] sm:col-span-5">{item.label}</dt>
-                    <dd className="text-sm text-[#526058] sm:col-span-7">{item.text}</dd>
+                  <div key={item.label} className="grid min-w-0 gap-1 py-3.5 sm:grid-cols-12 sm:gap-4">
+                    <dt className="min-w-0 text-sm font-semibold text-[#14221B] sm:col-span-5">{item.label}</dt>
+                    <dd className="min-w-0 text-sm text-[#526058] sm:col-span-7">{item.text}</dd>
                   </div>
                 ))}
               </dl>
@@ -94,10 +94,10 @@ export function RitualsSection() {
                 href={buildWhatsAppUrl(current.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1A6B47] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#125035] whitespace-nowrap"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#1A6B47] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#125035] sm:w-auto sm:px-6 sm:whitespace-nowrap"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                {current.ctaText}
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{current.ctaText}</span>
               </a>
             </div>
           </div>

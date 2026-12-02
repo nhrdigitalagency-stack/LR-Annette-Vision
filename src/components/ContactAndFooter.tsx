@@ -51,7 +51,7 @@ export function ContactAndFooter() {
       <section id="contact" className="bg-[#EFECE6]/55 py-16 sm:py-24">
         <div data-gsap="reveal" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A6B47]">
                 Contact direct
               </p>
@@ -69,18 +69,18 @@ export function ContactAndFooter() {
               <div className="mt-8 space-y-3">
                 <a
                   href={BRAND_CONFIG.phoneHref}
-                  className="flex min-h-[68px] items-center justify-between rounded-2xl border border-[#14221B]/12 bg-white px-5 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47]"
+                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#14221B]/12 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
                 >
-                  <span className="flex items-center gap-3.5">
-                    <Phone className="h-4 w-4 text-[#1A6B47]" aria-hidden="true" />
-                    <span>
+                  <span className="flex min-w-0 items-center gap-3.5">
+                    <Phone className="h-4 w-4 shrink-0 text-[#1A6B47]" aria-hidden="true" />
+                    <span className="min-w-0">
                       <span className="block text-xs text-[#526058]">Téléphone</span>
-                      <span className="text-sm font-semibold tabular-nums text-[#14221B]">
+                      <span className="block truncate text-sm font-semibold tabular-nums text-[#14221B]">
                         {BRAND_CONFIG.phoneDisplay}
                       </span>
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#526058]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#526058]" aria-hidden="true" />
                 </a>
 
                 <a
@@ -89,34 +89,34 @@ export function ContactAndFooter() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[68px] items-center justify-between rounded-2xl border border-[#14221B]/12 bg-white px-5 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47]"
+                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#14221B]/12 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
                 >
-                  <span className="flex items-center gap-3.5">
-                    <MessageCircle className="h-4 w-4 text-[#1A6B47]" aria-hidden="true" />
-                    <span>
+                  <span className="flex min-w-0 items-center gap-3.5">
+                    <MessageCircle className="h-4 w-4 shrink-0 text-[#1A6B47]" aria-hidden="true" />
+                    <span className="min-w-0">
                       <span className="block text-xs text-[#526058]">WhatsApp</span>
-                      <span className="text-sm font-semibold text-[#14221B]">
+                      <span className="block text-sm font-semibold text-[#14221B]">
                         Discuter maintenant avec Annette
                       </span>
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#526058]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#526058]" aria-hidden="true" />
                 </a>
 
                 <a
                   href={BRAND_CONFIG.emailHref}
-                  className="flex min-h-[68px] items-center justify-between rounded-2xl border border-[#14221B]/12 bg-white px-5 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47]"
+                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#14221B]/12 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
                 >
-                  <span className="flex items-center gap-3.5">
-                    <Mail className="h-4 w-4 text-[#1A6B47]" aria-hidden="true" />
-                    <span>
+                  <span className="flex min-w-0 items-center gap-3.5">
+                    <Mail className="h-4 w-4 shrink-0 text-[#1A6B47]" aria-hidden="true" />
+                    <span className="min-w-0">
                       <span className="block text-xs text-[#526058]">E-mail</span>
-                      <span className="text-sm font-semibold text-[#14221B]">
+                      <span className="block break-all text-sm font-semibold text-[#14221B] sm:break-normal">
                         {BRAND_CONFIG.email}
                       </span>
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#526058]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#526058]" aria-hidden="true" />
                 </a>
               </div>
 
@@ -135,7 +135,7 @@ export function ContactAndFooter() {
               </div>
             </div>
 
-            <div className="rounded-[28px] border border-[#14221B]/12 bg-white p-6 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-7">
+            <div className="min-w-0 rounded-[28px] border border-[#14221B]/12 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-7">
               <h3 className="text-xl font-semibold text-[#14221B]">
                 Envoyer un message rapide
               </h3>
@@ -262,18 +262,18 @@ export function ContactAndFooter() {
       <footer className="rounded-t-[32px] bg-[#14221B] py-12 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 border-b border-white/12 pb-10 md:grid-cols-12">
-            <div className="md:col-span-5">
+            <div className="min-w-0 md:col-span-5">
               <p className="text-xl font-semibold text-white">{BRAND_CONFIG.brandName}</p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
                 Site vitrine d’Annette Ndanga, distributrice indépendante LR Health &amp; Beauty. Ce
                 site n’est pas le site officiel de la marque. {BRAND_CONFIG.mottoPrimary}
               </p>
-              <p className="mt-4 text-xs text-white/70">
+              <p className="mt-4 break-words text-xs text-white/70">
                 Téléphone / WhatsApp : {BRAND_CONFIG.phoneDisplay} · {BRAND_CONFIG.email}
               </p>
             </div>
 
-            <div className="md:col-span-3">
+            <div className="min-w-0 md:col-span-3">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B69249]">
                 Navigation
               </p>
@@ -311,7 +311,7 @@ export function ContactAndFooter() {
               </ul>
             </div>
 
-            <div className="md:col-span-4">
+            <div className="min-w-0 md:col-span-4">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B69249]">
                 Réseaux d’Annette Ndanga
               </p>

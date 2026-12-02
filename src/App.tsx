@@ -86,7 +86,7 @@ export default function App() {
   }, []);
 
   return (
-    <div ref={appRef} className="min-h-screen overflow-x-hidden bg-[#F8F7F4] text-[#14221B]">
+    <div ref={appRef} className="min-h-screen w-full overflow-x-clip bg-[#F8F7F4] text-[#14221B]">
       <a
         href="#contenu-principal"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#14221B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

@@ -101,7 +101,7 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Controls Column */}
-          <div className="space-y-8 lg:col-span-5">
+          <div className="min-w-0 space-y-8 lg:col-span-5">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#526058]">
                 01. Votre priorité du moment
@@ -116,7 +116,7 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
                       role="radio"
                       aria-checked={active}
                       onClick={() => setSelectedNeed(need.id)}
-                      className={`flex w-full flex-col rounded-2xl border px-4 py-3.5 text-left transition-colors duration-150 ${
+                      className={`flex w-full min-w-0 flex-col rounded-2xl border px-4 py-3.5 text-left transition-colors duration-150 ${
                         active
                           ? 'border-[#14221B] bg-[#14221B] text-white shadow-sm'
                           : 'border-[#14221B]/12 bg-white text-[#14221B] hover:border-[#14221B]/30'
@@ -146,7 +146,7 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
                       role="radio"
                       aria-checked={active}
                       onClick={() => setSelectedPace(pace.id)}
-                      className={`flex w-full flex-col rounded-2xl border px-4 py-3.5 text-left transition-colors duration-150 ${
+                      className={`flex w-full min-w-0 flex-col rounded-2xl border px-4 py-3.5 text-left transition-colors duration-150 ${
                         active
                           ? 'border-[#1A6B47] bg-[#1A6B47] text-white shadow-sm'
                           : 'border-[#14221B]/12 bg-white text-[#14221B] hover:border-[#14221B]/30'
@@ -164,14 +164,14 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
           </div>
 
           {/* Dynamic Recommendations Column */}
-          <div className="flex flex-col justify-between rounded-[28px] border border-[#14221B]/12 bg-white p-6 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-7">
-            <div>
+          <div className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#14221B]/12 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-7">
+            <div className="min-w-0">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#14221B]/10 pb-4">
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A6B47]">
                     Sélection suggérée
                   </p>
-                  <h3 className="mt-1 text-xl font-semibold text-[#14221B] sm:text-2xl">
+                  <h3 className="mt-1 text-lg font-semibold text-[#14221B] sm:text-2xl">
                     {activeNeedObj.label} — {activePaceObj.label}
                   </h3>
                 </div>
@@ -186,7 +186,7 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
                     key={product.id}
                     className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
                   >
-                    <div className="h-24 w-full shrink-0 overflow-hidden rounded-2xl border border-[#14221B]/10 bg-[#F8F7F4] sm:w-28">
+                    <div className="h-32 w-full shrink-0 overflow-hidden rounded-2xl border border-[#14221B]/10 bg-[#F8F7F4] sm:h-24 sm:w-28">
                       <SafeImage
                         src={product.image}
                         alt={product.name}
@@ -210,7 +210,7 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#14221B]/15 bg-[#F8F7F4] px-4 py-2 text-xs font-semibold text-[#14221B] transition-colors hover:bg-[#EFECE6] whitespace-nowrap"
+                      className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#14221B]/15 bg-[#F8F7F4] px-4 py-2 text-xs font-semibold text-[#14221B] transition-colors hover:bg-[#EFECE6] sm:w-auto sm:whitespace-nowrap"
                     >
                       Détails
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -228,10 +228,10 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
                 href={customWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#1A6B47] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#125035] whitespace-nowrap"
+                className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#1A6B47] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#125035] sm:w-auto sm:whitespace-nowrap"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                Valider cette sélection sur WhatsApp
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Valider cette sélection sur WhatsApp</span>
               </a>
             </div>
           </div>

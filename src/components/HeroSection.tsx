@@ -120,23 +120,23 @@ export function HeroSection() {
             équilibre Body Mission et parfums LR Health &amp; Beauty.
           </p>
 
-          <div className="hero-animate mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="hero-animate mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={whatsappConsultUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#1A6B47] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-colors duration-150 hover:bg-[#158454] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#1A6B47] px-5 py-3.5 text-center text-sm font-semibold text-white shadow-md transition-colors duration-150 hover:bg-[#158454] sm:w-auto sm:px-6 sm:whitespace-nowrap"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Demander un conseil sur WhatsApp
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Demander un conseil sur WhatsApp</span>
             </a>
 
             <a
               href="#catalogue"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/30 bg-black/40 px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:border-white/55 hover:bg-black/60 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-black/40 px-5 py-3.5 text-center text-sm font-semibold text-white transition-colors duration-150 hover:border-white/55 hover:bg-black/60 sm:w-auto sm:whitespace-nowrap"
             >
-              Explorer la sélection
-              <ArrowUpRight className="h-4 w-4 text-white/85" aria-hidden="true" />
+              <span>Explorer la sélection</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
             </a>
           </div>
 
