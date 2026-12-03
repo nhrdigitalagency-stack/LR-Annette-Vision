@@ -23,7 +23,7 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#EFECE6] p-6 text-center text-[#14221B] ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#E1EFE0] p-6 text-center text-[#14221B] ${className}`}
       >
         <Leaf className="h-7 w-7 text-[#1A6B47]" aria-hidden="true" />
         <span className="mt-2 font-display text-lg font-semibold leading-snug">

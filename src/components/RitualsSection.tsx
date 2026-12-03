@@ -8,7 +8,7 @@ export function RitualsSection() {
   const current = RITUAL_TABS.find((t) => t.id === activeId) || RITUAL_TABS[0];
 
   return (
-    <section id="routines" className="border-b border-[#14221B]/10 bg-white py-16 sm:py-24">
+    <section id="routines" className="border-b border-[#1A6B47]/15 bg-[#F6FBF5] py-16 sm:py-24">
       <div data-gsap="reveal" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A6B47]">
@@ -24,7 +24,7 @@ export function RitualsSection() {
 
         {/* Interactive Tab Bar */}
         <div
-          className="mt-8 flex flex-wrap gap-2 border-b border-[#14221B]/10 pb-5"
+          className="mt-8 flex flex-wrap gap-2 border-b border-[#1A6B47]/15 pb-5"
           role="tablist"
           aria-label="Gammes phares LR"
         >
@@ -40,7 +40,7 @@ export function RitualsSection() {
                 className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:px-5 sm:text-sm sm:whitespace-nowrap ${
                   active
                     ? 'bg-[#1A6B47] text-white shadow-sm'
-                    : 'border border-[#14221B]/12 bg-[#F8F7F4] text-[#526058] hover:text-[#14221B] hover:bg-[#EFECE6]'
+                    : 'border border-[#1A6B47]/18 bg-white text-[#46594C] hover:bg-[#DCEFD9] hover:text-[#14221B]'
                 }`}
               >
                 {tab.tabLabel}
@@ -55,19 +55,17 @@ export function RitualsSection() {
           className="mt-10 grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12"
         >
           <div className="min-w-0 lg:col-span-5">
-            <div className="h-full overflow-hidden rounded-[28px] border border-[#14221B]/10 bg-[#F8F7F4]">
+            <div className="flex h-full items-center justify-center overflow-hidden rounded-[28px] border border-[#1A6B47]/15 bg-white p-3">
               <SafeImage
                 src={current.image}
                 alt={current.title}
                 fallbackTitle={current.tabLabel}
-                className={`aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[340px] ${
-                  current.id === 'mind-master-ritual' ? 'object-contain p-6 max-h-[420px]' : 'object-cover'
-                }`}
+                className="aspect-[4/3] w-full rounded-[20px] object-contain lg:aspect-auto lg:h-full lg:max-h-[460px]"
               />
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#14221B]/10 bg-[#F8F7F4]/65 p-5 sm:p-8 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#1A6B47]/15 bg-[#E1EFE0]/65 p-5 sm:p-8 lg:col-span-7">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B69249]">
                 {current.kicker}
@@ -75,18 +73,18 @@ export function RitualsSection() {
               <h3 className="mt-2 text-xl font-semibold leading-tight text-[#14221B] sm:text-[26px]">
                 {current.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#526058] sm:text-base">{current.summary}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#46594C] sm:text-base">{current.summary}</p>
 
-              <dl className="mt-6 divide-y divide-[#14221B]/10 border-y border-[#14221B]/10">
+              <dl className="mt-6 divide-y divide-[#1A6B47]/15 border-y border-[#1A6B47]/15">
                 {current.details.map((item) => (
                   <div key={item.label} className="grid min-w-0 gap-1 py-3.5 sm:grid-cols-12 sm:gap-4">
                     <dt className="min-w-0 text-sm font-semibold text-[#14221B] sm:col-span-5">{item.label}</dt>
-                    <dd className="min-w-0 text-sm text-[#526058] sm:col-span-7">{item.text}</dd>
+                    <dd className="min-w-0 text-sm text-[#46594C] sm:col-span-7">{item.text}</dd>
                   </div>
                 ))}
               </dl>
 
-              <p className="mt-4 text-xs leading-relaxed text-[#526058]">{current.note}</p>
+              <p className="mt-4 text-xs leading-relaxed text-[#46594C]">{current.note}</p>
             </div>
 
             <div className="mt-8">

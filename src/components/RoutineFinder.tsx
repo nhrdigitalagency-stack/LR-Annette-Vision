@@ -4,7 +4,7 @@ import { PRODUCTS, buildWhatsAppUrl, type ProductItem } from '../data/annetteDat
 import { SafeImage } from './SafeImage';
 
 type NeedId = 'vitalite' | 'mobilite' | 'peau' | 'equilibre' | 'parfum';
-type PaceId = 'essentiel' | 'complet';
+type FormatId = 'produit-cible' | 'complet';
 
 const NEEDS: { id: NeedId; label: string; detail: string }[] = [
   { id: 'vitalite', label: 'Énergie & Vitalité', detail: 'Soutenir les journées denses et le tonus quotidien' },
@@ -14,30 +14,38 @@ const NEEDS: { id: NeedId; label: string; detail: string }[] = [
   { id: 'parfum', label: 'Parfum & Signature', detail: 'Trouver une fragrance adaptée à vos goûts' },
 ];
 
-const PACES: { id: PaceId; label: string; detail: string }[] = [
-  { id: 'essentiel', label: 'Geste simple (1 à 2 produits)', detail: 'Une base claire et facile à tenir chaque matin' },
-  { id: 'complet', label: 'Routine complète', detail: 'Associer soin ciblé et accompagnement global' },
+const DISCOVERY_FORMATS: { id: FormatId; label: string; detail: string }[] = [
+  {
+    id: 'produit-cible',
+    label: 'Produit ciblé',
+    detail: 'Identifier la référence principale adaptée à votre besoin',
+  },
+  {
+    id: 'complet',
+    label: 'Gamme & programme complet',
+    detail: 'Associer plusieurs soins complémentaires de la gamme LR',
+  },
 ];
 
-const RECOMMENDATION_MAP: Record<NeedId, Record<PaceId, string[]>> = {
+const RECOMMENDATION_MAP: Record<NeedId, Record<FormatId, string[]>> = {
   vitalite: {
-    essentiel: ['aloe-miel', 'mind-master-gold'],
+    'produit-cible': ['aloe-miel', 'mind-master-gold'],
     complet: ['aloe-sivera', 'mind-master-gold', 'aloe-peche'],
   },
   mobilite: {
-    essentiel: ['aloe-freedom'],
+    'produit-cible': ['aloe-freedom'],
     complet: ['aloe-freedom', 'aloe-sivera', 'body-mission'],
   },
   peau: {
-    essentiel: ['aloe-via-soins', 'zeitgard-soins'],
+    'produit-cible': ['aloe-via-gamme', 'zeitgard-soins'],
     complet: ['zeitgard-soins', 'zeitgard-nano-gold', 'aloe-via-soins'],
   },
   equilibre: {
-    essentiel: ['aloe-peche', 'body-mission'],
+    'produit-cible': ['body-mission', 'aloe-peche'],
     complet: ['body-mission', 'aloe-peche', 'mind-master-gold'],
   },
   parfum: {
-    essentiel: ['parfums-be', 'glorious-elixir-women'],
+    'produit-cible': ['parfums-be', 'glorious-elixir-women'],
     complet: ['parfums-be', 'parfum-famous', 'parfum-glorious'],
   },
 };
@@ -48,33 +56,33 @@ interface RoutineFinderProps {
 
 export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
   const [selectedNeed, setSelectedNeed] = useState<NeedId>('vitalite');
-  const [selectedPace, setSelectedPace] = useState<PaceId>('essentiel');
+  const [selectedFormat, setSelectedFormat] = useState<FormatId>('produit-cible');
 
   const recommendedProducts = useMemo(() => {
-    const ids = RECOMMENDATION_MAP[selectedNeed][selectedPace];
+    const ids = RECOMMENDATION_MAP[selectedNeed][selectedFormat];
     return ids
       .map((id) => PRODUCTS.find((p) => p.id === id))
       .filter((item): item is ProductItem => Boolean(item));
-  }, [selectedNeed, selectedPace]);
+  }, [selectedNeed, selectedFormat]);
 
   const activeNeedObj = NEEDS.find((n) => n.id === selectedNeed)!;
-  const activePaceObj = PACES.find((p) => p.id === selectedPace)!;
+  const activeFormatObj = DISCOVERY_FORMATS.find((f) => f.id === selectedFormat)!;
 
   const customWhatsAppUrl = buildWhatsAppUrl(
     `Bonjour Annette, j’ai utilisé votre guide interactif sur le site.\n` +
       `• Priorité : ${activeNeedObj.label}\n` +
-      `• Format souhaité : ${activePaceObj.label}\n` +
+      `• Format souhaité : ${activeFormatObj.label}\n` +
       `• Sélection suggérée : ${recommendedProducts.map((p) => p.name).join(', ')}\n` +
       `Pouvez-vous me conseiller et m’indiquer les tarifs ?`
   );
 
   const handleReset = () => {
     setSelectedNeed('vitalite');
-    setSelectedPace('essentiel');
+    setSelectedFormat('produit-cible');
   };
 
   return (
-    <section id="diagnostic" className="border-b border-[#14221B]/10 bg-[#EFECE6]/55 py-16 sm:py-24">
+    <section id="diagnostic" className="border-b border-[#1A6B47]/15 bg-[#E1EFE0]/70 py-16 sm:py-24">
       <div data-gsap="reveal" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
@@ -92,7 +100,7 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-[40px] items-center gap-2 self-start rounded-full border border-[#14221B]/15 bg-white px-4 py-2 text-xs font-semibold text-[#14221B] transition-colors hover:bg-[#EFECE6] whitespace-nowrap sm:self-auto"
+            className="inline-flex min-h-[40px] items-center gap-2 self-start rounded-full border border-[#1A6B47]/20 bg-white px-4 py-2 text-xs font-semibold text-[#14221B] transition-colors hover:bg-[#DCEFD9] whitespace-nowrap sm:self-auto"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Réinitialiser
@@ -103,7 +111,7 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
           {/* Controls Column */}
           <div className="min-w-0 space-y-8 lg:col-span-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#526058]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#46594C]">
                 01. Votre priorité du moment
               </p>
               <div className="mt-3 grid gap-2.5" role="radiogroup" aria-label="Priorité du moment">
@@ -119,11 +127,11 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
                       className={`flex w-full min-w-0 flex-col rounded-2xl border px-4 py-3.5 text-left transition-colors duration-150 ${
                         active
                           ? 'border-[#14221B] bg-[#14221B] text-white shadow-sm'
-                          : 'border-[#14221B]/12 bg-white text-[#14221B] hover:border-[#14221B]/30'
+                          : 'border-[#1A6B47]/15 bg-white text-[#14221B] hover:border-[#1A6B47]/40'
                       }`}
                     >
                       <span className="text-sm font-semibold">{need.label}</span>
-                      <span className={`mt-0.5 text-xs ${active ? 'text-white/80' : 'text-[#526058]'}`}>
+                      <span className={`mt-0.5 text-xs ${active ? 'text-white/80' : 'text-[#46594C]'}`}>
                         {need.detail}
                       </span>
                     </button>
@@ -133,28 +141,32 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#526058]">
-                02. Rythme souhaité
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#46594C]">
+                02. Format de découverte
               </p>
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1" role="radiogroup" aria-label="Rythme souhaité">
-                {PACES.map((pace) => {
-                  const active = selectedPace === pace.id;
+              <div
+                className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1"
+                role="radiogroup"
+                aria-label="Format de découverte"
+              >
+                {DISCOVERY_FORMATS.map((format) => {
+                  const active = selectedFormat === format.id;
                   return (
                     <button
-                      key={pace.id}
+                      key={format.id}
                       type="button"
                       role="radio"
                       aria-checked={active}
-                      onClick={() => setSelectedPace(pace.id)}
+                      onClick={() => setSelectedFormat(format.id)}
                       className={`flex w-full min-w-0 flex-col rounded-2xl border px-4 py-3.5 text-left transition-colors duration-150 ${
                         active
                           ? 'border-[#1A6B47] bg-[#1A6B47] text-white shadow-sm'
-                          : 'border-[#14221B]/12 bg-white text-[#14221B] hover:border-[#14221B]/30'
+                          : 'border-[#1A6B47]/15 bg-white text-[#14221B] hover:border-[#1A6B47]/40'
                       }`}
                     >
-                      <span className="text-sm font-semibold">{pace.label}</span>
-                      <span className={`mt-0.5 text-xs ${active ? 'text-white/85' : 'text-[#526058]'}`}>
-                        {pace.detail}
+                      <span className="text-sm font-semibold">{format.label}</span>
+                      <span className={`mt-0.5 text-xs ${active ? 'text-white/85' : 'text-[#46594C]'}`}>
+                        {format.detail}
                       </span>
                     </button>
                   );
@@ -164,29 +176,29 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
           </div>
 
           {/* Dynamic Recommendations Column */}
-          <div className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#14221B]/12 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between rounded-[28px] border border-[#1A6B47]/15 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-7">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#14221B]/10 pb-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#1A6B47]/12 pb-4">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A6B47]">
                     Sélection suggérée
                   </p>
                   <h3 className="mt-1 text-lg font-semibold text-[#14221B] sm:text-2xl">
-                    {activeNeedObj.label} — {activePaceObj.label}
+                    {activeNeedObj.label} — {activeFormatObj.label}
                   </h3>
                 </div>
-                <span className="text-xs font-medium tabular-nums text-[#526058]">
+                <span className="text-xs font-medium tabular-nums text-[#46594C]">
                   {recommendedProducts.length} produit{recommendedProducts.length > 1 ? 's' : ''}
                 </span>
               </div>
 
-              <div className="mt-6 divide-y divide-[#14221B]/10">
+              <div className="mt-6 divide-y divide-[#1A6B47]/12">
                 {recommendedProducts.map((product) => (
                   <div
                     key={product.id}
                     className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
                   >
-                    <div className="h-32 w-full shrink-0 overflow-hidden rounded-2xl border border-[#14221B]/10 bg-[#F8F7F4] sm:h-24 sm:w-28">
+                    <div className="h-32 w-full shrink-0 overflow-hidden rounded-2xl border border-[#1A6B47]/12 bg-[#F6FBF5] sm:h-24 sm:w-28">
                       <SafeImage
                         src={product.image}
                         alt={product.name}
@@ -198,19 +210,19 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs text-[#526058]">
+                      <p className="text-xs text-[#46594C]">
                         {product.categoryLabel} <span aria-hidden="true">·</span> {product.focusTag}
                       </p>
                       <h4 className="mt-0.5 text-lg font-semibold text-[#14221B]">
                         {product.name}
                       </h4>
-                      <p className="mt-1 line-clamp-2 text-sm text-[#526058]">{product.shortPurpose}</p>
+                      <p className="mt-1 line-clamp-2 text-sm text-[#46594C]">{product.shortPurpose}</p>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#14221B]/15 bg-[#F8F7F4] px-4 py-2 text-xs font-semibold text-[#14221B] transition-colors hover:bg-[#EFECE6] sm:w-auto sm:whitespace-nowrap"
+                      className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#1A6B47]/20 bg-[#EFF7EE] px-4 py-2 text-xs font-semibold text-[#14221B] transition-colors hover:bg-[#DCEFD9] sm:w-auto sm:whitespace-nowrap"
                     >
                       Détails
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -220,8 +232,8 @@ export function RoutineFinder({ onSelectProduct }: RoutineFinderProps) {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 border-t border-[#14221B]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs leading-relaxed text-[#526058]">
+            <div className="mt-8 flex flex-col gap-3 border-t border-[#1A6B47]/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs leading-relaxed text-[#46594C]">
                 Annette ajuste cette base avec vous selon vos goûts et habitudes avant toute commande.
               </p>
               <a

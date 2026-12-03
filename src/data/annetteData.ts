@@ -1,22 +1,21 @@
 import annetteCream from '../assets/images/annette_portrait_cream.jpg';
 import annetteRed from '../assets/images/annette_portrait_red.jpg';
-import aloeHoney from '../assets/images/aloe_gel_honey_1796200088267.jpg';
-import aloePeach from '../assets/images/aloe_gel_peach_1796200088420.jpg';
-import aloeFreedom from '../assets/images/aloe_gel_freedom_1796200089657.jpg';
-import aloeSivera from '../assets/images/aloe_gel_sivera_1796200089875.jpg';
-import bodyMissionImg from '../assets/images/body_mission_lifestyle_1796200090721.jpg';
+import annetteOrigAloeVera from '../assets/images/annette_orig_aloe_vera.jpg';
 import mindMasterImg from '../assets/images/mind_master_gold.jpg';
-import zeitgardSoinsImg from '../assets/images/zeitgard_soins.jpg';
 import zeitgardNanoImg from '../assets/images/zeitgard_nano_gold.jpg';
-import zeitgardFacialRitualImg from '../assets/images/zeitgard_facial_ritual_1796201443112.jpg';
-import aloeViaSoinsImg from '../assets/images/aloe_via_soins.jpg';
 import parfumsBeImg from '../assets/images/parfums_be.jpg';
 import parfumFamousImg from '../assets/images/parfum_famous_clean.jpg';
 import parfumGloriousImg from '../assets/images/parfum_glorious_clean.jpg';
 import gloriousElixirWomenImg from '../assets/images/glorious_elixir_women_clean.jpg';
-import partnerConsultationImg from '../assets/images/partner_wellness_consultation_1796201442780.jpg';
-import socialStudioImg from '../assets/images/social_content_studio_1796201442118.jpg';
-import contactAtelierImg from '../assets/images/contact_botanical_atelier_1796201443464.jpg';
+
+const IMG_ALOE_PECHE = '/assets/aistudio/1_8d6d84ea.jpeg';
+const IMG_ALOE_MIEL = '/assets/aistudio/2_61436535.jpeg';
+const IMG_ALOE_SIVERA = '/assets/aistudio/3_57daf1a3.jpeg';
+const IMG_ALOE_FREEDOM = '/assets/aistudio/4_4039ece7.jpeg';
+const IMG_BODY_MISSION = '/assets/aistudio/5_c4e88555.jpeg';
+const IMG_ALOE_VIA_BOX = '/assets/aistudio/7_4c6cd3c2.jpeg';
+const IMG_ZEITGARD_PRO = '/assets/aistudio/WhatsApp_Image_2026-12-02_at_14.36.23_6f6a694d.jpeg';
+const IMG_ALOE_VIA_GAMME = '/assets/aistudio/WhatsApp_Image_2026-12-02_at_14.36.26_ebd8c9ca.jpeg';
 
 export const BRAND_CONFIG = {
   brandName: 'LR Annette Vision',
@@ -36,20 +35,61 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export const STUDIO_VISUALS = {
-  partnerConsultation: {
-    image: partnerConsultationImg,
-    alt: 'Consultation bien-être personnalisée autour d’un carnet de routine et de soins botaniques',
-  },
-  socialStudio: {
-    image: socialStudioImg,
-    alt: 'Atelier éditorial de présentation des soins à l’aloe vera et produits botaniques LR',
-  },
-  contactAtelier: {
-    image: contactAtelierImg,
-    alt: 'Espace bien-être serein avec feuilles d’aloe vera, eucalyptus et brume hydratante sur travertin',
-  },
+export const PARTNER_SHOWCASE = {
+  image: annetteOrigAloeVera,
+  alt: 'Annette Ndanga présentant les Drinking Gels Aloe Vera LR Health & Beauty',
 };
+
+export const HERO_PRODUCT_SLIDES = [
+  {
+    id: 'annette-aloe-gels',
+    tabLabel: 'Annette · Aloe Vera',
+    badge: 'La santé commence de l’intérieur · 90 ml / jour',
+    title: 'Annette & les gels à boire Aloe Vera LR',
+    description:
+      'Coups de pouce pour votre bien-être : stabilisent, protègent, soutien hypoglycémique, prévention et plus d’énergie pour votre équilibre personnel.',
+    image: annetteOrigAloeVera,
+    alt: 'Annette Ndanga présentant les quatre Drinking Gels Aloe Vera LR Health & Beauty',
+    whatsappPrompt:
+      'Bonjour Annette, je souhaite découvrir les gels à boire Aloe Vera LR et connaître les tarifs.',
+  },
+  {
+    id: 'annette-zeitgard-pro',
+    tabLabel: 'Annette · Zeitgard Pro',
+    badge: 'Technologie intelligente · 4 modules',
+    title: 'Annette & Zeitgard Pro — Institut à domicile',
+    description:
+      'Découvrez une nouvelle technologie intelligente : un appareil et 4 modules de soins. Une routine de nettoyage pour une peau éclatante, votre institut de beauté à domicile.',
+    image: IMG_ZEITGARD_PRO,
+    alt: 'Annette Ndanga présentant l’appareil LR Zeitgard Pro avec ses 4 modules de soins visage et corps',
+    whatsappPrompt:
+      'Bonjour Annette, je souhaite connaître les détails et tarifs de l’appareil Zeitgard Pro et ses 4 modules.',
+  },
+  {
+    id: 'annette-body-mission',
+    tabLabel: 'Annette · Body Mission',
+    badge: 'Programme minceur durable',
+    title: 'Annette & LR Body Mission — Sans effet yo-yo',
+    description:
+      'Réveillez la beauté qui est en vous. Un programme optimal et efficace pour atteindre vos objectifs, sans effet yo-yo et facile d’utilisation pour une solution durable.',
+    image: IMG_BODY_MISSION,
+    alt: 'Annette Ndanga présentant le programme LR Body Mission pour l’équilibre et la perte de poids durable',
+    whatsappPrompt:
+      'Bonjour Annette, je souhaite démarrer le programme Body Mission LR et connaître le tarif.',
+  },
+  {
+    id: 'aloe-via-gamme',
+    tabLabel: 'Aloe Via Soins',
+    badge: 'Corps · Visage · Mains',
+    title: 'Gamme complète Aloe Via LR',
+    description:
+      'Les produits Aloe Vera pour encore plus d’efficacité au quotidien : des soins ciblés nécessaires chaque jour pour le corps, le visage et les mains.',
+    image: IMG_ALOE_VIA_GAMME,
+    alt: 'Collection complète des soins LR Aloe Via pour le corps, le visage et les mains',
+    whatsappPrompt:
+      'Bonjour Annette, je souhaite découvrir les soins quotidiens Aloe Via pour le corps, le visage et les mains.',
+  },
+];
 
 export const ANNETTE_PORTRAITS = [
   {
@@ -95,132 +135,156 @@ export const CATEGORY_FILTERS: { id: 'all' | ProductCategory; label: string }[] 
 
 export const PRODUCTS: ProductItem[] = [
   {
-    id: 'aloe-miel',
-    name: 'Aloe Vera Drinking Gel Miel',
-    category: 'aloe-vera',
-    categoryLabel: 'Aloe Vera à boire',
-    focusTag: 'Formule douce et traditionnelle',
-    image: aloeHoney,
-    shortPurpose:
-      "90 % d'aloe vera et 9 % de miel. Pour accompagner une routine bien-être générale tout en douceur au quotidien.",
-    composition: '90 % gel pur d’aloe vera · 9 % miel de fleurs naturel',
-    dosageOrUsage: 'Dose indiquée : 90 ml par jour (en complément d’une alimentation variée et équilibrée).',
-    highlights: ['Routine quotidienne', 'Formule douce', 'Tradition et miel'],
-    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix et les conseils pour Aloe Vera Drinking Gel Miel.',
-  },
-  {
     id: 'aloe-peche',
-    name: 'Aloe Vera Drinking Gel Pêche',
+    name: 'Drinking Gel Aloe Vera Pêche',
     category: 'aloe-vera',
-    categoryLabel: 'Aloe Vera à boire',
-    focusTag: 'Sans sucre ajouté · Goût pêche',
-    image: aloePeach,
+    categoryLabel: 'Gels à boire Aloe Vera',
+    focusTag: '98 % Aloe Vera · Sans sucre ajouté',
+    image: IMG_ALOE_PECHE,
+    imageAspect: 'contain',
     shortPurpose:
-      "98 % d'aloe vera sans sucre ajouté, avec une note fruitée légère pour intégrer facilement le rituel dans votre journée.",
-    composition: '98 % gel pur d’aloe vera · arôme pêche · sans sucre ajouté',
-    dosageOrUsage: 'Dose indiquée : 90 ml par jour, pur ou dilué selon vos préférences.',
-    highlights: ['98 % aloe vera', 'Sans sucre ajouté', 'Saveur pêche'],
-    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix de Aloe Vera Drinking Gel Pêche.',
+      'Coups de pouce pour votre bien-être général : rôle protecteur, régulateur et nutritif. Stabilise, protège, soutien hypoglycémique, prévention et plus d’énergie.',
+    composition: '98 % gel d’aloe vera · arôme pêche · sans sucre ajouté · adapté aux diabétiques',
+    dosageOrUsage: 'Dose indiquée : 90 ml par jour (en complément d’une alimentation variée et équilibrée).',
+    highlights: ['98 % aloe vera', 'Sans sucre ajouté', '90 ml / jour'],
+    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix du Drinking Gel Aloe Vera Pêche.',
   },
   {
-    id: 'aloe-freedom',
-    name: 'Aloe Vera Drinking Gel Freedom',
+    id: 'aloe-miel',
+    name: 'Drinking Gel Aloe Vera Miel',
     category: 'aloe-vera',
-    categoryLabel: 'Aloe Vera à boire',
-    focusTag: 'Confort & mobilité',
-    image: aloeFreedom,
+    categoryLabel: 'Gels à boire Aloe Vera',
+    focusTag: '90 % Aloe Vera + 9 % Miel',
+    image: IMG_ALOE_MIEL,
+    imageAspect: 'contain',
     shortPurpose:
-      "88 % d'aloe vera. Pensé pour accompagner la mobilité et le confort articulaire au quotidien dans une routine équilibrée.",
-    composition: '88 % gel pur d’aloe vera · nutriments ciblés pour le confort quotidien',
-    dosageOrUsage: 'Dose indiquée : 90 ml par jour en cure régulière.',
-    highlights: ['Mobilité', 'Confort au quotidien', 'Routine active'],
-    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix de Aloe Vera Drinking Gel Freedom.',
+      'Pour votre bien-être général : rôle protecteur, régulateur et nutritif au quotidien. Stabilise, protège, prévention et énergie pour votre équilibre personnel.',
+    composition: '90 % gel pur d’aloe vera · 9 % miel de fleurs naturel (formule traditionnelle)',
+    dosageOrUsage: 'Dose indiquée : 90 ml par jour, avant les repas.',
+    highlights: ['90 % aloe vera', '9 % miel naturel', '90 ml / jour'],
+    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix et les conseils pour le Drinking Gel Aloe Vera Miel.',
   },
   {
     id: 'aloe-sivera',
-    name: 'Aloe Vera Drinking Gel Sivera',
+    name: 'Drinking Gel Aloe Vera Sivera',
     category: 'aloe-vera',
-    categoryLabel: 'Aloe Vera à boire',
-    focusTag: 'Miel & extrait d’ortie',
-    image: aloeSivera,
+    categoryLabel: 'Gels à boire Aloe Vera',
+    focusTag: 'Circulation, os & tissus conjonctifs',
+    image: IMG_ALOE_SIVERA,
+    imageAspect: 'contain',
     shortPurpose:
-      "90 % d'aloe vera, 7 % de miel et 2 % d'extrait d'ortie. Une formule complète pour soutenir le bien-être général.",
-    composition: '90 % gel pur d’aloe vera · 7 % miel · 2 % ortie',
-    dosageOrUsage: 'Dose indiquée : 90 ml par jour, idéal le matin avant le repas.',
-    highlights: ['Miel et ortie', 'Bien-être général', 'Rituel matinal'],
-    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix de Aloe Vera Drinking Gel Sivera.',
+      'Pensé pour la circulation sanguine, les os et les tissus conjonctifs : aide à l’absorption du calcium et soutient la résistance et l’élasticité des tissus.',
+    composition: '90 % gel pur d’aloe vera · 7 % miel · 2 % extrait d’ortie naturelle',
+    dosageOrUsage: 'Dose indiquée : 90 ml par jour en cure régulière.',
+    highlights: ['Miel & ortie', 'Circulation & tissus', '90 ml / jour'],
+    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix du Drinking Gel Aloe Vera Sivera.',
+  },
+  {
+    id: 'aloe-freedom',
+    name: 'Drinking Gel Aloe Vera Freedom',
+    category: 'aloe-vera',
+    categoryLabel: 'Gels à boire Aloe Vera',
+    focusTag: 'Motricité & liberté de mouvement',
+    image: IMG_ALOE_FREEDOM,
+    imageAspect: 'contain',
+    shortPurpose:
+      'Dédié à votre motricité et votre aisance physique : conçu pour accompagner articulations, ligaments, tendons et liberté des mouvements au quotidien.',
+    composition: '88 % gel pur d’aloe vera · nutriments ciblés pour la mobilité et les articulations',
+    dosageOrUsage: 'Dose indiquée : 90 ml par jour dans le cadre d’une routine régulière.',
+    highlights: ['88 % aloe vera', 'Motricité & confort', '90 ml / jour'],
+    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix du Drinking Gel Aloe Vera Freedom.',
+  },
+  {
+    id: 'zeitgard-soins',
+    name: 'Zeitgard Pro — Appareil & 4 modules',
+    category: 'soins',
+    categoryLabel: 'Technologie intelligente LR',
+    focusTag: 'Institut de beauté à domicile',
+    image: IMG_ZEITGARD_PRO,
+    imageAspect: 'contain',
+    shortPurpose:
+      'Découvrez une nouvelle technologie intelligente : un appareil et 4 modules de soins. Une routine de nettoyage pour une peau éclatante, votre institut de beauté à domicile.',
+    composition: 'Appareil Zeitgard Pro + 4 embouts de soin · Body Cream · Cleansing Cream · Facial Toner',
+    dosageOrUsage: 'Routine matin et soir avec accompagnement d’Annette pour prendre soin de votre peau.',
+    highlights: ['1 appareil · 4 modules', 'Peau éclatante', 'Institut à domicile'],
+    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le tarif et les modules de l’appareil Zeitgard Pro.',
+  },
+  {
+    id: 'aloe-via-gamme',
+    name: 'Aloe Via — Gamme complète quotidienne',
+    category: 'soins',
+    categoryLabel: 'Soins Aloe Vera LR',
+    focusTag: 'Corps, visage et mains',
+    image: IMG_ALOE_VIA_GAMME,
+    imageAspect: 'contain',
+    shortPurpose:
+      'Les produits Aloe Vera encore plus d’efficacité. Nécessaires au quotidien pour prendre soin du corps, du visage et des mains de toute la famille.',
+    composition: 'Soins lavants, crèmes hydratantes, laits corps, soins visage et mains Aloe Via',
+    dosageOrUsage: 'Annette vous oriente vers les soins adaptés à votre type de peau et vos habitudes.',
+    highlights: ['Corps, visage & mains', 'Usage quotidien', 'Haute efficacité'],
+    whatsappPrompt: 'Bonjour Annette, je veux découvrir la gamme complète Aloe Via corps, visage et mains.',
+  },
+  {
+    id: 'aloe-via-soins',
+    name: 'Aloe Via — Coffret d’urgence & soins ciblés',
+    category: 'soins',
+    categoryLabel: 'Soins essentiels Aloe Vera',
+    focusTag: 'Concentrated · Emergency · Propolis',
+    image: IMG_ALOE_VIA_BOX,
+    imageAspect: 'contain',
+    shortPurpose:
+      'Les essentiels à garder toujours sous la main : hydratation intense, apaisement cutané et protection quotidienne pour le visage, le corps et les mains.',
+    composition:
+      'Concentrated Gel 90 % · Instant Emergency Spray 83 % · Protecting Propolis Cream 79 % · Emergency Cream Gel 15 %',
+    dosageOrUsage: 'Application locale ou quotidienne sur peau propre pour hydrater, calmer et protéger.',
+    highlights: ['90 % & 83 % aloe vera', 'Trousse essentielle', 'Peaux sensibles'],
+    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix du coffret Aloe Via (Spray, Gel Concentré, Propolis).',
+  },
+  {
+    id: 'body-mission',
+    name: 'Programme LR Body Mission',
+    category: 'nutrition',
+    categoryLabel: 'Minceur & Équilibre',
+    focusTag: 'Sans effet yo-yo · Solution durable',
+    image: IMG_BODY_MISSION,
+    imageAspect: 'contain',
+    shortPurpose:
+      'Réveillez la beauté qui est en vous. Un programme optimal et efficace pour atteindre vos objectifs, sans effet yo-yo, facile d’utilisation pour une perte de poids durable.',
+    composition: 'Shakes, soupes, thé Herbal Fasting, Pro Balance, Protein Power et suivi personnalisé',
+    dosageOrUsage: 'Programme clé en main avec l’accompagnement continu d’Annette selon votre objectif.',
+    highlights: ['Sans effet yo-yo', 'Facile d’utilisation', 'Perte de poids durable'],
+    whatsappPrompt: 'Bonjour Annette, je souhaite démarrer le programme Body Mission et connaître les tarifs.',
   },
   {
     id: 'mind-master-gold',
-    name: 'Mind Master Gold',
+    name: 'Mind Master Formula Gold',
     category: 'nutrition',
-    categoryLabel: 'Vitalité & Concentration',
-    focusTag: 'Journées intenses',
+    categoryLabel: 'Vitalité & Performance',
+    focusTag: 'Énergie & concentration',
     image: mindMasterImg,
     imageAspect: 'contain',
     shortPurpose:
-      "80 ml par jour pour accompagner les journées exigeantes, la concentration et l'énergie au quotidien.",
+      '80 ml par jour pour accompagner les journées exigeantes, la concentration et l’énergie mentale et physique au quotidien.',
     composition:
-      '33 % aloe vera · melon · thé blanc · orange sanguine · citron · curcuma · vitamines E, B12, D, K · fer & sélénium',
+      '33 % aloe vera · curcuma · thé blanc · orange sanguine · citron · vitamines E, B12, D, K · fer & sélénium',
     dosageOrUsage: 'Dose indiquée : 80 ml par jour, de préférence après un repas.',
     highlights: ['Concentration', 'Énergie quotidienne', 'Micronutriments'],
     whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix et les informations sur Mind Master Gold.',
   },
   {
-    id: 'zeitgard-soins',
-    name: 'Zeitgard — Soins visage et corps',
-    category: 'soins',
-    categoryLabel: 'Cosmétique & Appareil',
-    focusTag: 'Nettoyage doux & hydratation',
-    image: zeitgardSoinsImg,
-    shortPurpose:
-      'Body Cream, Cleansing Cream, Facial Toner et appareil Zeitgard Pro pour structurer un rituel visage et corps complet.',
-    composition: 'Gamme complète : Body Cream, Cleansing Cream, Facial Toner & technologie Zeitgard Pro',
-    dosageOrUsage: 'Utilisation matin et soir selon votre type de peau, avec protocole personnalisé par Annette.',
-    highlights: ['Nettoyage doux', 'Hydratation ciblée', 'Technologie Zeitgard'],
-    whatsappPrompt: 'Bonjour Annette, je souhaite des conseils et le tarif pour la gamme Zeitgard.',
-  },
-  {
     id: 'zeitgard-nano-gold',
     name: 'Zeitgard Nano Gold',
     category: 'soins',
-    categoryLabel: 'Cosmétique avancée',
-    focusTag: 'Soin visage ciblé',
+    categoryLabel: 'Soin visage avancé',
+    focusTag: 'Jour, nuit & contour des yeux',
     image: zeitgardNanoImg,
+    imageAspect: 'contain',
     shortPurpose:
-      'Soin jour, nuit et contour des yeux Nano Gold : une routine visage structurée alliant confort cutané et technologie Zeitgard.',
-    composition: 'Soin de jour, soin de nuit et crème contour des yeux 2-en-1 Nano Gold',
+      'Soin jour, nuit et crème contour des yeux 2-en-1 Nano Gold : une routine visage structurée alliant confort cutané et technologie Zeitgard.',
+    composition: 'Soin de jour, soin de nuit et crème contour des yeux 2-en-1 Nano Gold LR',
     dosageOrUsage: 'Application quotidienne sur peau nettoyée selon les besoins de votre peau.',
     highlights: ['Soin jour & nuit', 'Contour des yeux', 'Texture soyeuse'],
     whatsappPrompt: 'Bonjour Annette, je veux connaître le prix du soin Zeitgard Nano Gold.',
-  },
-  {
-    id: 'aloe-via-soins',
-    name: 'Aloe Via — Soins quotidiens',
-    category: 'soins',
-    categoryLabel: 'Cosmétique Aloe Vera',
-    focusTag: 'Hydratation & apaisement',
-    image: aloeViaSoinsImg,
-    shortPurpose:
-      "Soins visage et corps à haute concentration en aloe vera : spray d'urgence, gel concentré et crème à la propolis.",
-    composition: 'Concentré 90 % aloe vera, Emergency Spray 83 % aloe vera, Propolis Cream 79 % aloe vera',
-    dosageOrUsage: 'Application locale ou quotidienne pour hydrater, apaiser et protéger la barrière cutanée.',
-    highlights: ['Haute teneur aloe vera', 'Peaux sensibles', 'Toute la famille'],
-    whatsappPrompt: 'Bonjour Annette, je souhaite connaître le prix des soins Aloe Via.',
-  },
-  {
-    id: 'body-mission',
-    name: 'Body Mission',
-    category: 'nutrition',
-    categoryLabel: 'Équilibre & Nutrition',
-    focusTag: 'Routine pas à pas',
-    image: bodyMissionImg,
-    shortPurpose:
-      "Gamme bien-être et routines alimentaires équilibrées pour construire un rythme qui vous ressemble, sans promesse irréaliste.",
-    composition: 'Shakes, soupes, thés et accompagnement nutritionnel Body Mission',
-    dosageOrUsage: 'Programme structuré et adaptable avec l’accompagnement humain d’Annette.',
-    highlights: ['Routine équilibrée', 'Suivi bienveillant', 'Adapté à votre rythme'],
-    whatsappPrompt: 'Bonjour Annette, je souhaite découvrir la gamme Body Mission et connaître les tarifs.',
   },
   {
     id: 'parfums-be',
@@ -229,6 +293,7 @@ export const PRODUCTS: ProductItem[] = [
     categoryLabel: 'Parfumerie LR',
     focusTag: 'Huit signatures olfactives',
     image: parfumsBeImg,
+    imageAspect: 'contain',
     shortPurpose:
       'Une collection expressive (Cheerful, Think Big, In Focus, Wild, Magical, Feel Shiny, Amaze, Into Jungle) selon votre humeur.',
     composition: 'Eaux de parfum de caractère disponibles en plusieurs facettes aromatiques',
@@ -298,7 +363,7 @@ export const SOCIAL_PROFILES: SocialProfile[] = [
     url: 'https://www.instagram.com/annettendanga?knvt=ZzlsczQ2YW5mcmpp&utm_source=qr',
     formatLabel: 'Routines & visuels quotidiens',
     editorialFocus:
-      'Découverte des soins Zeitgard, routines Aloe Vera du matin et réponses aux questions fréquentes en story.',
+      'Découverte des soins Zeitgard Pro, routines Aloe Vera du matin et réponses aux questions fréquentes en story.',
     ctaLabel: 'Suivre sur Instagram',
   },
   {
@@ -347,27 +412,29 @@ export const PROCESS_STEPS = [
   {
     step: '01',
     title: 'Vous explorez les gammes',
-    description: 'Parcourez la sélection ou lancez le diagnostic rapide pour repérer les soins adaptés à votre objectif.',
+    description: 'Parcourez les produits réels LR ou lancez le guide rapide pour cibler votre objectif.',
   },
   {
     step: '02',
     title: 'Vous cliquez sur Prix sur WhatsApp',
-    description: 'Votre message s’ouvre déjà pré-rempli avec le produit ou la routine qui retient votre attention.',
+    description: 'Votre message s’ouvre déjà pré-rempli avec le produit ou le programme choisi.',
   },
   {
     step: '03',
     title: 'Annette vous répond personnellement',
-    description: 'Un échange humain, sans robot : elle écoute vos habitudes et vérifie chaque détail avec vous.',
+    description: 'Un échange humain, sans robot : elle écoute vos besoins et vérifie chaque détail avec vous.',
   },
   {
     step: '04',
-    title: 'Prix, disponibilité et commande',
-    description: 'Elle vous confirme le tarif exact et vous guide vers la boutique officielle LR ou la solution la plus simple.',
+    title: 'Création de compte & commande',
+    description:
+      'Elle vous confirme le tarif exact, puis vous créez votre compte client sur la boutique officielle LR pour commander et suivre votre colis.',
   },
   {
     step: '05',
     title: 'Client Privilégié ou Partenaire',
-    description: 'Selon vos envies, vous profitez des avantages client ou découvrez le modèle partenaire à votre rythme.',
+    description:
+      'Selon vos envies, vous profitez des avantages client ou découvrez le modèle partenaire à votre rythme.',
   },
 ];
 
@@ -387,71 +454,120 @@ export interface RitualTabItem {
 export const RITUAL_TABS: RitualTabItem[] = [
   {
     id: 'aloe-ritual',
-    tabLabel: 'Aloe Vera à boire',
-    kicker: 'Rituel 01 · Vitalité interne',
-    title: 'Quatre Drinking Gels pour accompagner votre quotidien',
+    tabLabel: 'Gels à boire Aloe Vera',
+    kicker: 'Rituel 01 · Coups de pouce bien-être',
+    title: 'Stabilisent, protègent et redonnent de l’énergie au quotidien',
     summary:
-      "Chaque Drinking Gel LR répond à une préférence gustative ou à un objectif bien-être précis. Annette vous aide à choisir la formule adaptée à vos habitudes.",
-    image: aloeHoney,
+      'Les gels à boire Aloe Vera sont de véritables coups de pouce pour votre bien-être : ils stabilisent, protègent, offrent un soutien hypoglycémique, agissent en prévention et apportent plus d’énergie pour votre équilibre personnel.',
+    image: IMG_ALOE_PECHE,
     details: [
-      { label: 'Miel (90 % aloe vera + 9 % miel)', text: 'Formule douce et traditionnelle pour le bien-être général.' },
-      { label: 'Pêche (98 % aloe vera)', text: 'Sans sucre ajouté, goût léger et fruité.' },
-      { label: 'Freedom (88 % aloe vera)', text: 'Dédié au confort et à la mobilité au quotidien.' },
-      { label: 'Sivera (90 % aloe vera + 7 % miel + 2 % ortie)', text: 'Routine quotidienne associant miel et ortie.' },
+      { label: 'Pêche (98 % aloe vera)', text: 'Sans sucre ajouté, adapté aux diabétiques — bien-être général.' },
+      { label: 'Miel (90 % aloe vera + 9 % miel)', text: 'Formule douce et traditionnelle — rôle protecteur et nutritif.' },
+      { label: 'Sivera (90 % + miel + ortie)', text: 'Soutien de la circulation sanguine, des os et tissus conjonctifs.' },
+      { label: 'Freedom (88 % aloe vera)', text: 'Dédié à la motricité, aux articulations et à la liberté de mouvement.' },
     ],
-    note: 'Dose indiquée : 90 ml par jour pour chaque Drinking Gel. Suivez la notice et la dose indiquée.',
+    note: 'Dose indiquée : 90 ml par jour pour chaque Drinking Gel. Suivez la notice et les recommandations.',
     ctaText: 'Choisir mon gel avec Annette',
-    whatsappMessage: 'Bonjour Annette, pouvez-vous m’aider à choisir le Drinking Gel Aloe Vera le plus adapté à mon quotidien ?',
+    whatsappMessage: 'Bonjour Annette, pouvez-vous m’aider à choisir le Drinking Gel Aloe Vera adapté à mon quotidien ?',
   },
   {
     id: 'zeitgard-ritual',
-    tabLabel: 'Soins Zeitgard',
-    kicker: 'Rituel 02 · Éclat du visage',
-    title: 'Nettoyage doux, hydratation et technologie Zeitgard Pro',
+    tabLabel: 'Zeitgard Pro (4 modules)',
+    kicker: 'Rituel 02 · Technologie intelligente',
+    title: 'Votre institut de beauté à domicile, en toute simplicité',
     summary:
-      "La beauté commence par le bien-être : des gestes simples, réguliers et adaptés à votre peau — sans surcharger votre salle de bain.",
-    image: zeitgardFacialRitualImg,
+      'Découvrez une nouvelle technologie intelligente : un appareil et 4 modules de soins. Une routine de nettoyage pour une peau éclatante — votre institut de beauté à domicile. Prenez soin de vous.',
+    image: IMG_ZEITGARD_PRO,
     details: [
-      { label: 'Cleansing Cream & Facial Toner', text: 'Préparent et apaisent l’épiderme matin et soir.' },
-      { label: 'Appareil Zeitgard Pro', text: 'Complète les soins cosmétiques avec précision à la maison.' },
-      { label: 'Nano Gold & Body Cream', text: 'Nourrissent la peau jour après jour pour plus de souplesse.' },
+      { label: '1 appareil · 4 modules de soins', text: 'Nettoyage en profondeur, soin visage ciblé et complément corps.' },
+      { label: 'Cleansing Cream & Facial Toner', text: 'Préparent et affinent le grain de peau pour un teint éclatant.' },
+      { label: 'Body Cream Zeitgard', text: 'Lisse et améliore la souplesse cutanée au quotidien.' },
     ],
-    note: 'Annette adapte les étapes selon la sensibilité de votre peau et le temps dont vous disposez.',
-    ctaText: 'Demander le détail Zeitgard',
-    whatsappMessage: 'Bonjour Annette, je souhaite connaître le détail de la routine visage Zeitgard.',
+    note: 'Annette vous explique concrètement l’utilisation des 4 modules adaptés à votre type de peau.',
+    ctaText: 'Demander le détail Zeitgard Pro',
+    whatsappMessage: 'Bonjour Annette, je souhaite connaître le détail et le prix de l’appareil Zeitgard Pro et ses 4 modules.',
   },
   {
     id: 'body-mission-ritual',
     tabLabel: 'Body Mission',
-    kicker: 'Rituel 03 · Équilibre alimentaire',
-    title: 'Une routine structurée, réaliste et sans promesse excessive',
+    kicker: 'Rituel 03 · Perte de poids durable',
+    title: 'Réveillez la beauté qui est en vous, sans effet yo-yo',
     summary:
-      "Body Mission accompagne vos objectifs d'équilibre pas à pas. Annette vous présente la gamme concrètement pour bâtir un programme tenable sur la durée.",
-    image: bodyMissionImg,
+      'Un programme optimal et efficace pour atteindre vos objectifs, sans effet yo-yo et facile d’utilisation. Ensemble, trouvons une solution durable pour votre perte de poids.',
+    image: IMG_BODY_MISSION,
     details: [
-      { label: 'Approche progressive', text: 'Des repas simples à intégrer dans un emploi du temps chargé.' },
-      { label: 'Suivi humain régulier', text: 'Des points sur WhatsApp pour ajuster votre rythme sans pression.' },
-      { label: 'Complémentarité', text: 'Associable selon vos besoins avec les thés ou le Pro Balance LR.' },
+      { label: 'Facile d’utilisation', text: 'Shakes, soupes, thés et Pro Balance simples à intégrer chaque jour.' },
+      { label: 'Solution durable, sans effet yo-yo', text: 'Un rythme progressif et réaliste conçu pour tenir dans le temps.' },
+      { label: 'Accompagnement par Annette', text: 'Suivi régulier et ajustements sur WhatsApp pour rester motivé(e).' },
     ],
-    note: 'S’inscrit toujours dans le cadre d’une alimentation variée et d’un mode de vie sain.',
-    ctaText: 'Découvrir Body Mission sur WhatsApp',
-    whatsappMessage: 'Bonjour Annette, je souhaite en savoir plus sur la gamme Body Mission et ses tarifs.',
+    note: 'S’inscrit toujours dans le cadre d’une alimentation variée et équilibrée et d’un mode de vie sain.',
+    ctaText: 'Démarrer Body Mission avec Annette',
+    whatsappMessage: 'Bonjour Annette, je souhaite démarrer le programme Body Mission et connaître les tarifs.',
   },
   {
-    id: 'mind-master-ritual',
-    tabLabel: 'Mind Master Gold',
-    kicker: 'Rituel 04 · Journées intenses',
-    title: 'Accompagner votre concentration et votre énergie au quotidien',
+    id: 'aloe-via-ritual',
+    tabLabel: 'Soins Aloe Via',
+    kicker: 'Rituel 04 · Corps, visage et mains',
+    title: 'Les produits Aloe Vera pour encore plus d’efficacité au quotidien',
     summary:
-      "80 ml par jour associant 33 % d'aloe vera, curcuma, thé blanc, melon, agrumes et un complexe ciblé de vitamines E, B12, D, K, fer et sélénium.",
-    image: mindMasterImg,
+      'Nécessaires au quotidien pour prendre soin du corps, du visage et des mains : toute la gamme Aloe Via combine haute concentration en aloe vera et confort cutané immédiat.',
+    image: IMG_ALOE_VIA_GAMME,
     details: [
-      { label: 'Apport ciblé (80 ml / jour)', text: 'Pratique pour les périodes de charge mentale ou de rythme soutenu.' },
-      { label: 'Actifs végétaux & micronutriments', text: 'Curcuma, thé blanc, orange sanguine, citron, fer et sélénium.' },
-      { label: 'Intégration simple', text: 'Une prise quotidienne à associer à une bonne hydratation.' },
+      { label: 'Corps & hygiène quotidienne', text: 'Gels lavants doux, laits hydratants et soins protecteurs pour la famille.' },
+      { label: 'Visage & soins ciblés', text: 'Crèmes jour/nuit, gel concentré 90 % et spray d’urgence 83 %.' },
+      { label: 'Mains & zones sèches', text: 'Crème à la propolis 79 % et soins nourrissants haute tolérance.' },
     ],
-    note: 'Les compléments alimentaires ne remplacent pas une alimentation variée et équilibrée.',
-    ctaText: 'Demander le prix Mind Master Gold',
-    whatsappMessage: 'Bonjour Annette, je veux connaître le prix et les détails de Mind Master Gold.',
+    note: 'Demandez à Annette la sélection Aloe Via adaptée à votre peau et à vos besoins quotidiens.',
+    ctaText: 'Découvrir les soins Aloe Via',
+    whatsappMessage: 'Bonjour Annette, je veux connaître les tarifs des soins Aloe Via pour le corps, le visage et les mains.',
   },
 ];
+
+export interface TestimonialItem {
+  id: string;
+  authorName: string;
+  profileLabel: string;
+  productRange: string;
+  quote: string;
+  highlightOutcome: string;
+}
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 'retour-zeitgard',
+    authorName: 'Clarisse M.',
+    profileLabel: 'Cliente accompagnée · Routine visage',
+    productRange: 'Zeitgard Pro & 4 modules',
+    quote:
+      'Annette a pris le temps de m’expliquer chaque module par message vocal avant ma commande. Ma routine du soir est devenue un vrai moment de détente à la maison, simple à suivre et très agréable sur la peau.',
+    highlightOutcome: 'Routine institut à domicile',
+  },
+  {
+    id: 'retour-aloe-peche',
+    authorName: 'Jean-Paul D.',
+    profileLabel: 'Client Privilégié · Bien-être quotidien',
+    productRange: 'Drinking Gel Aloe Vera Pêche',
+    quote:
+      'J’hésitais entre plusieurs gels à boire. En discutant sur WhatsApp, Annette m’a orienté vers la formule Pêche sans sucre ajouté et m’a guidé étape par étape pour créer mon compte sur la boutique officielle LR.',
+    highlightOutcome: 'Conseil ciblé & commande fluide',
+  },
+  {
+    id: 'retour-body-mission',
+    authorName: 'Nadia K.',
+    profileLabel: 'Cliente accompagnée · Équilibre',
+    productRange: 'Programme LR Body Mission',
+    quote:
+      'Ce qui fait la différence, c’est l’accompagnement humain. Les conseils pratiques d’Annette sur l’organisation des journées m’ont aidée à garder le cap sereinement, sans sensation de frustration.',
+    highlightOutcome: 'Suivi régulier & rythme durable',
+  },
+  {
+    id: 'retour-aloe-via',
+    authorName: 'Sandrine T.',
+    profileLabel: 'Cliente famille · Soins quotidiens',
+    productRange: 'Gamme Aloe Via (Box & Soins)',
+    quote:
+      'Le coffret Aloe Via est toujours à portée de main chez nous, du spray d’urgence au gel concentré. Pouvoir poser une question rapide à Annette sur l’usage d’un soin est vraiment rassurant.',
+    highlightOutcome: 'Essentiels famille à portée de main',
+  },
+];
+

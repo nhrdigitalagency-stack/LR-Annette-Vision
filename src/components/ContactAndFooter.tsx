@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import {
+  ANNETTE_PORTRAITS,
   BRAND_CONFIG,
   SOCIAL_PROFILES,
-  STUDIO_VISUALS,
   buildWhatsAppUrl,
 } from '../data/annetteData';
 import { SafeImage } from './SafeImage';
@@ -48,7 +48,7 @@ export function ContactAndFooter() {
 
   return (
     <>
-      <section id="contact" className="bg-[#EFECE6]/55 py-16 sm:py-24">
+      <section id="contact" className="bg-[#E1EFE0]/70 py-16 sm:py-24">
         <div data-gsap="reveal" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-5">
@@ -61,7 +61,7 @@ export function ContactAndFooter() {
               >
                 Restons en contact
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#526058]">
+              <p className="mt-3 text-base leading-relaxed text-[#46594C]">
                 Choisissez le canal qui vous convient le mieux. Vous recevez toujours une réponse
                 humaine, directe et sans pression.
               </p>
@@ -69,18 +69,18 @@ export function ContactAndFooter() {
               <div className="mt-8 space-y-3">
                 <a
                   href={BRAND_CONFIG.phoneHref}
-                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#14221B]/12 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
+                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#1A6B47]/15 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
                 >
                   <span className="flex min-w-0 items-center gap-3.5">
                     <Phone className="h-4 w-4 shrink-0 text-[#1A6B47]" aria-hidden="true" />
                     <span className="min-w-0">
-                      <span className="block text-xs text-[#526058]">Téléphone</span>
+                      <span className="block text-xs text-[#46594C]">Téléphone</span>
                       <span className="block truncate text-sm font-semibold tabular-nums text-[#14221B]">
                         {BRAND_CONFIG.phoneDisplay}
                       </span>
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#526058]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#46594C]" aria-hidden="true" />
                 </a>
 
                 <a
@@ -89,57 +89,62 @@ export function ContactAndFooter() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#14221B]/12 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
+                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#1A6B47]/15 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
                 >
                   <span className="flex min-w-0 items-center gap-3.5">
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#1A6B47]" aria-hidden="true" />
                     <span className="min-w-0">
-                      <span className="block text-xs text-[#526058]">WhatsApp</span>
+                      <span className="block text-xs text-[#46594C]">WhatsApp</span>
                       <span className="block text-sm font-semibold text-[#14221B]">
                         Discuter maintenant avec Annette
                       </span>
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#526058]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#46594C]" aria-hidden="true" />
                 </a>
 
                 <a
                   href={BRAND_CONFIG.emailHref}
-                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#14221B]/12 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
+                  className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border border-[#1A6B47]/15 bg-white px-4 py-4 transition-colors hover:border-[#1A6B47] hover:text-[#1A6B47] sm:px-5"
                 >
                   <span className="flex min-w-0 items-center gap-3.5">
                     <Mail className="h-4 w-4 shrink-0 text-[#1A6B47]" aria-hidden="true" />
                     <span className="min-w-0">
-                      <span className="block text-xs text-[#526058]">E-mail</span>
+                      <span className="block text-xs text-[#46594C]">E-mail</span>
                       <span className="block break-all text-sm font-semibold text-[#14221B] sm:break-normal">
                         {BRAND_CONFIG.email}
                       </span>
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#526058]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#46594C]" aria-hidden="true" />
                 </a>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-[24px] border border-[#14221B]/12 bg-white shadow-[0_12px_30px_-16px_rgba(20,34,27,0.12)]">
-                <div className="aspect-[16/9] w-full overflow-hidden">
+              <div className="mt-6 flex items-center gap-4 rounded-[24px] border border-[#1A6B47]/15 bg-white p-4 shadow-[0_12px_30px_-16px_rgba(20,34,27,0.12)]">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#1A6B47]/15 bg-[#F6FBF5]">
                   <SafeImage
-                    src={STUDIO_VISUALS.contactAtelier.image}
-                    alt={STUDIO_VISUALS.contactAtelier.alt}
-                    className="h-full w-full object-cover"
+                    src={ANNETTE_PORTRAITS[1].image}
+                    alt={ANNETTE_PORTRAITS[1].alt}
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <p className="border-t border-[#14221B]/8 px-5 py-3 text-xs font-medium text-[#526058]">
-                  Échange direct avec Annette Ndanga pour des conseils personnalisés et tarifs à
-                  jour.
-                </p>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#14221B]">
+                    {BRAND_CONFIG.advisorName}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#46594C]">
+                    Échange direct avec Annette pour vos conseils personnalisés, coffrets et tarifs à
+                    jour.
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div className="min-w-0 rounded-[28px] border border-[#14221B]/12 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-7">
+            <div className="min-w-0 rounded-[28px] border border-[#1A6B47]/15 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-7">
               <h3 className="text-xl font-semibold text-[#14221B]">
                 Envoyer un message rapide
               </h3>
-              <p className="mt-1.5 text-sm text-[#526058]">
+              <p className="mt-1.5 text-sm text-[#46594C]">
                 Préparez votre question ci-dessous : elle s’ouvre directement dans WhatsApp.
               </p>
 
@@ -159,7 +164,7 @@ export function ContactAndFooter() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Votre nom"
-                      className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#526058]/60 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#46594C]/65 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -177,7 +182,7 @@ export function ContactAndFooter() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="vous@exemple.com"
-                      className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#526058]/60 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#46594C]/65 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -195,7 +200,7 @@ export function ContactAndFooter() {
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
                     placeholder="Ex. Aloe Vera Pêche, Zeitgard Pro, Parfum..."
-                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#526058]/60 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#46594C]/65 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -213,7 +218,7 @@ export function ContactAndFooter() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Décrivez brièvement votre besoin..."
-                    className="mt-1.5 w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#526058]/60 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#46594C]/65 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -229,7 +234,7 @@ export function ContactAndFooter() {
                 {whatsappReadyUrl && (
                   <div
                     role="status"
-                    className="rounded-2xl border border-[#1A6B47]/30 bg-[#E8F2EC] px-4 py-3 text-xs text-[#14221B]"
+                    className="rounded-2xl border border-[#1A6B47]/30 bg-[#DCEFD9] px-4 py-3 text-xs text-[#14221B]"
                   >
                     <p className="font-semibold text-[#1A6B47]">
                       Message préparé pour WhatsApp.
@@ -296,6 +301,16 @@ export function ContactAndFooter() {
                 <li>
                   <a href="#rejoindre" className="hover:text-white hover:underline">
                     Client Privilégié &amp; Partenaire
+                  </a>
+                </li>
+                <li>
+                  <a href="#temoignages" className="hover:text-white hover:underline">
+                    Témoignages
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="hover:text-white hover:underline">
+                    Questions fréquentes
                   </a>
                 </li>
                 <li>

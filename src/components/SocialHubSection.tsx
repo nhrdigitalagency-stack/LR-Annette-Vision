@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
-import { SOCIAL_PROFILES, STUDIO_VISUALS } from '../data/annetteData';
+import { ANNETTE_PORTRAITS, SOCIAL_PROFILES } from '../data/annetteData';
 import { SafeImage } from './SafeImage';
 import { SocialLogo } from './SocialLogos';
 
@@ -8,6 +9,13 @@ type SocialFilter = 'all' | 'video' | 'network';
 
 export function SocialHubSection() {
   const [filter, setFilter] = useState<SocialFilter>('all');
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [filter]);
 
   const visibleProfiles = SOCIAL_PROFILES.filter((profile) => {
     if (filter === 'all') return true;
@@ -18,7 +26,7 @@ export function SocialHubSection() {
   });
 
   return (
-    <section id="reseaux" className="border-b border-[#14221B]/10 bg-white py-16 sm:py-24">
+    <section id="reseaux" className="border-b border-[#1A6B47]/15 bg-[#EFF7EE] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div data-gsap="reveal" className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
@@ -31,7 +39,7 @@ export function SocialHubSection() {
             >
               Suivre l’expertise d’Annette au quotidien
             </h2>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#526058]">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#46594C]">
               Retrouvez ses démonstrations de routines bien-être, présentations produits LR et
               partages sur l’activité indépendante sur l’ensemble de ses plateformes officielles.
             </p>
@@ -57,7 +65,7 @@ export function SocialHubSection() {
                     className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:whitespace-nowrap ${
                       active
                         ? 'bg-[#14221B] text-white'
-                        : 'border border-[#14221B]/12 bg-[#F8F7F4] text-[#526058] hover:text-[#14221B]'
+                        : 'border border-[#1A6B47]/18 bg-white text-[#46594C] hover:bg-[#DCEFD9] hover:text-[#14221B]'
                     }`}
                   >
                     {tab.label}
@@ -68,16 +76,23 @@ export function SocialHubSection() {
           </div>
 
           <div className="min-w-0 lg:col-span-5">
-            <figure className="overflow-hidden rounded-[26px] border border-[#14221B]/12 bg-[#F8F7F4] shadow-[0_14px_34px_-18px_rgba(20,34,27,0.14)]">
-              <div className="aspect-[16/10] w-full overflow-hidden">
-                <SafeImage
-                  src={STUDIO_VISUALS.socialStudio.image}
-                  alt={STUDIO_VISUALS.socialStudio.alt}
-                  className="h-full w-full object-cover"
-                />
+            <figure className="overflow-hidden rounded-[26px] border border-[#1A6B47]/15 bg-white p-3 shadow-[0_14px_34px_-18px_rgba(20,34,27,0.14)]">
+              <div className="grid grid-cols-2 gap-3">
+                {ANNETTE_PORTRAITS.map((portrait) => (
+                  <div
+                    key={portrait.id}
+                    className="aspect-[3/4] overflow-hidden rounded-[18px] bg-[#F6FBF5]"
+                  >
+                    <SafeImage
+                      src={portrait.image}
+                      alt={portrait.alt}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                ))}
               </div>
-              <figcaption className="border-t border-[#14221B]/8 px-5 py-3 text-xs font-medium text-[#526058]">
-                Conseils vidéo, coulisses et présentations produits en direct chaque semaine.
+              <figcaption className="px-2 pt-3 text-xs font-medium text-[#46594C]">
+                Annette Ndanga — Conseils vidéo, présentations produits LR et accompagnement direct.
               </figcaption>
             </figure>
           </div>
@@ -91,23 +106,23 @@ export function SocialHubSection() {
               href={profile.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex min-w-0 flex-col justify-between rounded-[26px] border border-[#14221B]/12 bg-[#F8F7F4] p-5 transition-all duration-150 hover:border-[#1A6B47] hover:bg-white hover:shadow-[0_14px_34px_-16px_rgba(20,34,27,0.14)] sm:p-6"
+              className="group flex min-w-0 flex-col justify-between rounded-[26px] border border-[#1A6B47]/15 bg-white p-5 transition-all duration-150 hover:border-[#1A6B47] hover:bg-[#F6FBF5] hover:shadow-[0_14px_34px_-16px_rgba(20,34,27,0.14)] sm:p-6"
             >
               <div className="min-w-0">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3.5">
-                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#14221B]/10 bg-white shadow-xs transition-transform duration-150 group-hover:scale-105">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#1A6B47]/12 bg-[#EFF7EE] shadow-xs transition-transform duration-150 group-hover:scale-105">
                       <SocialLogo id={profile.id} className="h-7 w-7" />
                     </span>
                     <div className="min-w-0">
                       <h3 className="truncate text-lg font-semibold leading-none text-[#14221B]">
                         {profile.name}
                       </h3>
-                      <p className="mt-1.5 truncate text-xs font-medium text-[#526058]">{profile.handle}</p>
+                      <p className="mt-1.5 truncate text-xs font-medium text-[#46594C]">{profile.handle}</p>
                     </div>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#526058] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1A6B47]"
+                    className="h-4 w-4 shrink-0 text-[#46594C] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1A6B47]"
                     aria-hidden="true"
                   />
                 </div>
@@ -115,7 +130,7 @@ export function SocialHubSection() {
                 <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#1A6B47]">
                   {profile.formatLabel}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#526058]">
+                <p className="mt-2 text-sm leading-relaxed text-[#46594C]">
                   {profile.editorialFocus}
                 </p>
               </div>

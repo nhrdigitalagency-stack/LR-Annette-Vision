@@ -4,45 +4,55 @@ import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
   ANNETTE_PORTRAITS,
   BRAND_CONFIG,
+  HERO_PRODUCT_SLIDES,
   buildWhatsAppUrl,
 } from '../data/annetteData';
+import { SafeImage } from './SafeImage';
 
 const HERO_PILLARS = [
   {
     index: '01',
-    title: 'Écoute humaine',
-    detail: 'Comprendre vos habitudes avant toute recommandation.',
+    title: 'Produits authentiques LR',
+    detail: 'Gels à boire Aloe Vera, Zeitgard Pro, Body Mission et soins Aloe Via.',
   },
   {
     index: '02',
-    title: 'Sans compte ni panier',
-    detail: 'Tarifs et disponibilités confirmés directement sur WhatsApp.',
+    title: 'Conseil humain direct',
+    detail: 'Annette vous guide personnellement sur WhatsApp avant tout achat.',
   },
   {
     index: '03',
-    title: 'Routines simples',
-    detail: 'Aloe Vera, soins visage Zeitgard, nutrition et parfums.',
+    title: 'Commande sur boutique LR',
+    detail: 'Créez votre compte client sur la boutique officielle pour commander et suivre vos colis.',
   },
   {
     index: '04',
-    title: 'Boutique officielle LR',
-    detail: 'Accès direct au catalogue complet en ligne.',
+    title: 'Tarifs & disponibilités',
+    detail: 'Prix exacts et coffrets du moment confirmés par message avec Annette.',
   },
 ];
 
 export function HeroSection() {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [activeProductSlide, setActiveProductSlide] = useState(0);
+  const [activePortrait, setActivePortrait] = useState(0);
   const heroRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mediaQuery.matches) return;
 
-    const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % ANNETTE_PORTRAITS.length);
+    const productTimer = window.setInterval(() => {
+      setActiveProductSlide((prev) => (prev + 1) % HERO_PRODUCT_SLIDES.length);
+    }, 3200);
+
+    const portraitTimer = window.setInterval(() => {
+      setActivePortrait((prev) => (prev + 1) % ANNETTE_PORTRAITS.length);
     }, 2000);
 
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(productTimer);
+      window.clearInterval(portraitTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -53,7 +63,7 @@ export function HeroSection() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         gsap.from('.hero-animate', {
-          y: 22,
+          y: 20,
           opacity: 0,
           duration: 0.65,
           stagger: 0.08,
@@ -67,123 +77,154 @@ export function HeroSection() {
     return () => mm.revert();
   }, []);
 
+  const currentSlide = HERO_PRODUCT_SLIDES[activeProductSlide];
+  const currentPortrait = ANNETTE_PORTRAITS[activePortrait];
+
   const whatsappConsultUrl = buildWhatsAppUrl(
-    'Bonjour Annette, je souhaite un conseil personnalisé pour choisir ma routine bien-être LR.'
+    'Bonjour Annette, je souhaite un conseil personnalisé pour choisir mes produits LR Health & Beauty.'
   );
 
   return (
     <section
       id="accueil"
       ref={heroRef}
-      className="relative overflow-hidden border-b border-[#14221B]/15 bg-black text-white"
+      className="border-b border-[#1A6B47]/15 bg-gradient-to-br from-[#E2F2DF] via-[#EFF7EE] to-[#D6EAD2] text-[#14221B]"
     >
-      {/* Background 2s Slideshow of Annette's owner portraits */}
-      <div className="pointer-events-none absolute inset-0 bg-black" aria-hidden="true">
-        {ANNETTE_PORTRAITS.map((portrait, index) => {
-          const isActive = index === activeSlide;
-          return (
-            <img
-              key={portrait.id}
-              src={portrait.image}
-              alt=""
-              loading={index === 0 ? 'eager' : 'lazy'}
-              referrerPolicy="no-referrer"
-              className={`absolute inset-y-0 right-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-in-out md:w-[58%] lg:w-[48%] ${
-                isActive ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          );
-        })}
+      <div className="mx-auto max-w-7xl px-4 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8 lg:pb-20 lg:pt-32">
+        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left Editorial Column (Bright light Aloe green readability + Annette 2s portrait badge) */}
+          <div className="flex min-w-0 flex-col justify-between lg:col-span-6">
+            <div>
+              {/* Annette Advisor Portrait Badge (2s alternating portrait) */}
+              <div className="hero-animate inline-flex max-w-full items-center gap-3.5 rounded-2xl border border-[#1A6B47]/18 bg-white/95 px-3.5 py-2.5 shadow-[0_8px_24px_-12px_rgba(20,34,27,0.1)]">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#1A6B47]/15 bg-[#E1EFE0]">
+                  <SafeImage
+                    src={currentPortrait.image}
+                    alt={currentPortrait.alt}
+                    loading="eager"
+                    fallbackTitle={BRAND_CONFIG.advisorName}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold uppercase tracking-[0.14em] text-[#1A6B47]">
+                    {BRAND_CONFIG.advisorName}
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-[#46594C]">
+                    {BRAND_CONFIG.role}
+                  </p>
+                </div>
+              </div>
 
-        {/* Semi-transparent black overlay layer above background images */}
-        <div className="absolute inset-0 bg-black/58 md:bg-black/45" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80 md:bg-gradient-to-r md:from-black md:via-black/75 md:to-black/35" />
-      </div>
+              <h1
+                className="hero-animate mt-6 text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.08] tracking-tight text-[#14221B]"
+                style={{ textWrap: 'balance' }}
+              >
+                La beauté commence par le bien-être.
+              </h1>
 
-      {/* Foreground Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8 lg:pb-20 lg:pt-32">
-        <div className="max-w-3xl">
-          <p className="hero-animate text-xs font-semibold uppercase tracking-[0.16em] text-[#E3C685]">
-            {BRAND_CONFIG.advisorName} · {BRAND_CONFIG.role}
-          </p>
+              <p className="hero-animate mt-4 max-w-xl text-base leading-relaxed text-[#46594C] sm:text-[17px]">
+                {BRAND_CONFIG.mottoSecondary} Découvrez les gammes officielles LR Health &amp; Beauty
+                sélectionnées par Annette : gels à boire Aloe Vera, technologie Zeitgard Pro,
+                programme Body Mission et soins quotidiens Aloe Via.
+              </p>
+            </div>
 
-          <h1
-            className="hero-animate mt-4 text-[clamp(2.1rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-white"
-            style={{ textWrap: 'balance' }}
-          >
-            La beauté commence par le bien-être.
-          </h1>
+            <div className="hero-animate mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href={whatsappConsultUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#1A6B47] px-5 py-3.5 text-center text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#125035] sm:w-auto sm:px-6 sm:whitespace-nowrap"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Demander un conseil sur WhatsApp</span>
+              </a>
 
-          <p className="hero-animate mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-[17px]">
-            {BRAND_CONFIG.mottoSecondary} Annette vous accompagne avec simplicité et bienveillance
-            pour composer une routine adaptée à votre rythme : Aloe Vera à boire, soins Zeitgard,
-            équilibre Body Mission et parfums LR Health &amp; Beauty.
-          </p>
-
-          <div className="hero-animate mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a
-              href={whatsappConsultUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#1A6B47] px-5 py-3.5 text-center text-sm font-semibold text-white shadow-md transition-colors duration-150 hover:bg-[#158454] sm:w-auto sm:px-6 sm:whitespace-nowrap"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Demander un conseil sur WhatsApp</span>
-            </a>
-
-            <a
-              href="#catalogue"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-black/40 px-5 py-3.5 text-center text-sm font-semibold text-white transition-colors duration-150 hover:border-white/55 hover:bg-black/60 sm:w-auto sm:whitespace-nowrap"
-            >
-              <span>Explorer la sélection</span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-white/85" aria-hidden="true" />
-            </a>
+              <a
+                href="#catalogue"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#1A6B47]/25 bg-white px-5 py-3.5 text-center text-sm font-semibold text-[#14221B] transition-colors duration-150 hover:border-[#1A6B47]/50 hover:bg-[#DCEFD9] sm:w-auto sm:whitespace-nowrap"
+              >
+                <span>Découvrir les produits</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#46594C]" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          {/* Slide switcher for Annette's portrait background */}
-          <div
-            className="hero-animate mt-8 flex flex-wrap items-center gap-2"
-            role="tablist"
-            aria-label="Portraits d’Annette Ndanga en arrière-plan"
-          >
-            {ANNETTE_PORTRAITS.map((portrait, idx) => {
-              const active = idx === activeSlide;
-              return (
-                <button
-                  key={portrait.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveSlide(idx)}
-                  className={`inline-flex min-h-[34px] items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    active
-                      ? 'bg-white text-[#14221B]'
-                      : 'border border-white/25 bg-black/45 text-white/80 hover:border-white/45 hover:text-white'
-                  }`}
-                >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      active ? 'bg-[#1A6B47]' : 'bg-white/50'
-                    }`}
-                    aria-hidden="true"
-                  />
-                  {portrait.label}
-                </button>
-              );
-            })}
+          {/* Right Luminous Showcase of Annette with Real LR Products */}
+          <div className="hero-animate flex min-w-0 flex-col justify-between rounded-[28px] border border-[#1A6B47]/15 bg-white p-3.5 shadow-[0_18px_48px_-16px_rgba(20,34,27,0.12)] sm:p-4 lg:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-2.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1A6B47]">
+                {currentSlide.badge}
+              </span>
+              <a
+                href={buildWhatsAppUrl(currentSlide.whatsappPrompt)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#14221B] underline decoration-[#1A6B47]/50 underline-offset-4 hover:text-[#1A6B47]"
+              >
+                Prix sur WhatsApp
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="aspect-[5/4] w-full overflow-hidden rounded-[20px] border border-[#1A6B47]/10 bg-[#F6FBF5]">
+              <SafeImage
+                src={currentSlide.image}
+                alt={currentSlide.alt}
+                loading="eager"
+                fallbackTitle={currentSlide.title}
+                className="h-full w-full object-contain p-1.5"
+              />
+            </div>
+
+            <div className="mt-3.5 px-1">
+              <h2 className="text-base font-semibold text-[#14221B] sm:text-lg">
+                {currentSlide.title}
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-[#46594C] sm:text-sm">
+                {currentSlide.description}
+              </p>
+
+              <div
+                className="mt-3.5 flex flex-wrap gap-1.5"
+                role="tablist"
+                aria-label="Gammes phares LR en vedette"
+              >
+                {HERO_PRODUCT_SLIDES.map((slide, idx) => {
+                  const active = idx === activeProductSlide;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveProductSlide(idx)}
+                      className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:whitespace-nowrap ${
+                        active
+                          ? 'bg-[#14221B] text-white'
+                          : 'border border-[#1A6B47]/15 bg-[#EFF7EE] text-[#46594C] hover:bg-[#DCEFD9] hover:text-[#14221B]'
+                      }`}
+                    >
+                      {slide.tabLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Full-width 4-column rounded pillar strip */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+        {/* Full-width 4-column bright rounded pillar strip */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {HERO_PILLARS.map((item) => (
             <div
               key={item.index}
-              className="hero-animate flex flex-col rounded-2xl border border-white/15 bg-black/55 p-5 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.5)]"
+              className="hero-animate flex min-w-0 flex-col rounded-2xl border border-[#1A6B47]/15 bg-white/95 p-5 shadow-[0_6px_24px_-12px_rgba(20,34,27,0.08)]"
             >
-              <span className="text-xs font-semibold tabular-nums text-[#E3C685]">{item.index}</span>
-              <h2 className="mt-1.5 text-base font-semibold text-white">{item.title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-white/80">{item.detail}</p>
+              <span className="text-xs font-semibold tabular-nums text-[#B69249]">{item.index}</span>
+              <h2 className="mt-1.5 text-base font-semibold text-[#14221B]">{item.title}</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#46594C]">{item.detail}</p>
             </div>
           ))}
         </div>

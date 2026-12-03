@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
-import { PROCESS_STEPS, STUDIO_VISUALS, buildWhatsAppUrl } from '../data/annetteData';
+import { PARTNER_SHOWCASE, PROCESS_STEPS, buildWhatsAppUrl } from '../data/annetteData';
 import { SafeImage } from './SafeImage';
 
 type StatusTab = 'client' | 'partenaire';
@@ -86,7 +86,7 @@ export function ProcessAndPartnerSection() {
   };
 
   return (
-    <section id="rejoindre" className="border-b border-[#14221B]/10 bg-[#F8F7F4] py-16 sm:py-24">
+    <section id="rejoindre" className="border-b border-[#1A6B47]/15 bg-[#EFF7EE] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Part 1: 5-Step Process + Editorial Consultation Photo */}
         <div data-gsap="reveal" className="grid items-center gap-8 lg:grid-cols-12">
@@ -98,20 +98,20 @@ export function ProcessAndPartnerSection() {
               className="mt-2 text-[clamp(1.7rem,3.2vw,2.5rem)] font-semibold leading-tight tracking-tight text-[#14221B]"
               style={{ textWrap: 'balance' }}
             >
-              Un parcours simple, humain et sans compte à créer
+              Un parcours simple et humain à chaque étape
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#526058]">
-              De la découverte de vos besoins jusqu’à la réception de vos soins LR, Annette reste votre
-              interlocutrice directe à chaque étape.
+            <p className="mt-3 text-base leading-relaxed text-[#46594C]">
+              De la découverte de vos besoins jusqu’à la création de votre compte client sur la
+              boutique officielle LR, Annette reste votre interlocutrice directe.
             </p>
           </div>
 
-          <div className="min-w-0 overflow-hidden rounded-[26px] border border-[#14221B]/10 bg-white p-2 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] lg:col-span-6">
+          <div className="min-w-0 overflow-hidden rounded-[26px] border border-[#1A6B47]/15 bg-white p-2.5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] lg:col-span-6">
             <SafeImage
-              src={STUDIO_VISUALS.partnerConsultation.image}
-              alt={STUDIO_VISUALS.partnerConsultation.alt}
+              src={PARTNER_SHOWCASE.image}
+              alt={PARTNER_SHOWCASE.alt}
               fallbackTitle="Accompagnement personnalisé LR"
-              className="aspect-[16/9] w-full rounded-[18px] object-cover"
+              className="aspect-[4/3] w-full rounded-[18px] bg-[#F6FBF5] object-contain"
             />
           </div>
         </div>
@@ -121,19 +121,19 @@ export function ProcessAndPartnerSection() {
             <li
               key={item.step}
               data-gsap="stagger-item"
-              className="flex min-w-0 flex-col rounded-2xl border border-[#14221B]/10 bg-white p-5"
+              className="flex min-w-0 flex-col rounded-2xl border border-[#1A6B47]/15 bg-white p-5"
             >
               <span className="text-xs font-semibold tabular-nums text-[#B69249]">{item.step}</span>
               <h3 className="mt-2 text-base font-semibold leading-snug text-[#14221B]">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#526058]">{item.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#46594C]">{item.description}</p>
             </li>
           ))}
         </ol>
 
         {/* Part 2: Client Privilégié vs Partenaire + Form */}
-        <div data-gsap="reveal" className="mt-16 grid gap-10 border-t border-[#14221B]/12 pt-14 lg:grid-cols-12 lg:gap-12">
+        <div data-gsap="reveal" className="mt-16 grid gap-10 border-t border-[#1A6B47]/15 pt-14 lg:grid-cols-12 lg:gap-12">
           <div className="min-w-0 lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A6B47]">
               Deux façons d’en profiter
@@ -144,14 +144,14 @@ export function ProcessAndPartnerSection() {
             >
               Client Privilégié ou Partenaire LR ?
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#526058]">
+            <p className="mt-3 text-sm leading-relaxed text-[#46594C]">
               Choisissez la formule qui correspond à votre envie actuelle. Vous restez libre d’évoluer
               à votre rythme.
             </p>
 
             {/* Segmented Control */}
             <div
-              className="mt-6 flex w-full flex-wrap gap-1 rounded-2xl border border-[#14221B]/12 bg-white p-1 sm:inline-flex sm:w-auto sm:rounded-full"
+              className="mt-6 flex w-full flex-wrap gap-1 rounded-2xl border border-[#1A6B47]/18 bg-white p-1 sm:inline-flex sm:w-auto sm:rounded-full"
               role="tablist"
               aria-label="Choisir entre Client Privilégié et Partenaire LR"
             >
@@ -163,7 +163,7 @@ export function ProcessAndPartnerSection() {
                 className={`min-h-[40px] flex-1 rounded-xl px-3.5 py-2 text-center text-xs font-semibold transition-colors sm:flex-initial sm:rounded-full sm:px-4 ${
                   activeStatus === 'client'
                     ? 'bg-[#14221B] text-white'
-                    : 'text-[#526058] hover:text-[#14221B]'
+                    : 'text-[#46594C] hover:text-[#14221B]'
                 }`}
               >
                 Client Privilégié
@@ -176,20 +176,20 @@ export function ProcessAndPartnerSection() {
                 className={`min-h-[40px] flex-1 rounded-xl px-3.5 py-2 text-center text-xs font-semibold transition-colors sm:flex-initial sm:rounded-full sm:px-4 ${
                   activeStatus === 'partenaire'
                     ? 'bg-[#14221B] text-white'
-                    : 'text-[#526058] hover:text-[#14221B]'
+                    : 'text-[#46594C] hover:text-[#14221B]'
                 }`}
               >
                 Partenaire LR
               </button>
             </div>
 
-            <div className="mt-6 rounded-[28px] border border-[#14221B]/12 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8">
+            <div className="mt-6 rounded-[28px] border border-[#1A6B47]/15 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8">
               <h3 className="text-xl font-semibold text-[#14221B]">
                 {selectedPlan.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#526058]">{selectedPlan.subtitle}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#46594C]">{selectedPlan.subtitle}</p>
 
-              <ul className="mt-6 space-y-3 border-t border-[#14221B]/10 pt-5">
+              <ul className="mt-6 space-y-3 border-t border-[#1A6B47]/12 pt-5">
                 {selectedPlan.points.map((point) => (
                   <li key={point} className="flex items-start gap-3 text-sm text-[#14221B]">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1A6B47]" aria-hidden="true" />
@@ -213,14 +213,14 @@ export function ProcessAndPartnerSection() {
           </div>
 
           {/* Partner / Info Request Form */}
-          <div className="min-w-0 rounded-[28px] border border-[#14221B]/12 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-6">
+          <div className="min-w-0 rounded-[28px] border border-[#1A6B47]/15 bg-white p-5 shadow-[0_12px_36px_-16px_rgba(20,34,27,0.08)] sm:p-8 lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A6B47]">
               Espace information &amp; recrutement
             </p>
             <h3 className="mt-2 text-xl font-semibold text-[#14221B]">
               Demander une présentation personnalisée
             </h3>
-            <p className="mt-2 text-sm text-[#526058]">
+            <p className="mt-2 text-sm text-[#46594C]">
               Votre demande est préparée puis s’ouvre directement dans WhatsApp pour un échange sans
               engagement avec Annette.
             </p>
@@ -237,7 +237,7 @@ export function ProcessAndPartnerSection() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Ex. Marie Dupont"
-                  className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#526058]/60 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#46594C]/65 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -253,7 +253,7 @@ export function ProcessAndPartnerSection() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+33 6 ..."
-                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#526058]/60 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#46594C]/65 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -267,7 +267,7 @@ export function ProcessAndPartnerSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="vous@exemple.com"
-                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#526058]/60 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#46594C]/65 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -280,7 +280,7 @@ export function ProcessAndPartnerSection() {
                   id="partner-objective"
                   value={objective}
                   onChange={(e) => setObjective(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                 >
                   <option value="Complément de revenu">Complément de revenu</option>
                   <option value="Activité principale">Activité principale</option>
@@ -301,7 +301,7 @@ export function ProcessAndPartnerSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Précisez vos disponibilités ou vos questions..."
-                  className="mt-1.5 w-full rounded-2xl border border-[#14221B]/18 bg-[#F8F7F4] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#526058]/60 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-[#1A6B47]/20 bg-[#F6FBF5] px-4 py-2.5 text-sm text-[#14221B] placeholder:text-[#46594C]/65 focus:border-[#1A6B47] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -314,7 +314,7 @@ export function ProcessAndPartnerSection() {
               {generatedUrl && (
                 <div
                   role="status"
-                  className="rounded-2xl border border-[#1A6B47]/30 bg-[#E8F2EC] px-4 py-3 text-xs text-[#14221B]"
+                  className="rounded-2xl border border-[#1A6B47]/30 bg-[#DCEFD9] px-4 py-3 text-xs text-[#14221B]"
                 >
                   <p className="font-semibold text-[#1A6B47]">
                     Votre message WhatsApp est prêt.
@@ -339,7 +339,7 @@ export function ProcessAndPartnerSection() {
                 Envoyer ma demande sur WhatsApp
               </button>
 
-              <p className="text-xs text-[#526058]">
+              <p className="text-xs text-[#46594C]">
                 Aucune donnée personnelle n’est stockée sur ce site : le message s’ouvre directement
                 dans votre application WhatsApp.
               </p>

@@ -4,14 +4,14 @@
   --font-display: "Poppins", system-ui, -apple-system, sans-serif;
   --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
 
-  --color-canvas: #F8F7F4;
+  --color-canvas: #EFF7EE;
   --color-surface: #FFFFFF;
-  --color-stone: #EFECE6;
+  --color-stone: #E1EFE0;
   --color-ink: #14221B;
-  --color-muted: #526058;
+  --color-muted: #46594C;
   --color-accent: #1A6B47;
   --color-accent-hover: #125035;
-  --color-accent-soft: #E8F2EC;
+  --color-accent-soft: #DCEFD9;
   --color-champagne: #B69249;
 }
 
